@@ -1,0 +1,65 @@
+<section id="filter" class="section">
+  <div class="section-header">
+    <div>
+      <h2>Flight Pool: <span id="activeFlightTitle">6E-5312 (BLR → BOM)</span></h2>
+      <p class="muted">Profiles stay anonymized until mutual opt-in. Filter by domain, vibe, or safety preference.</p>
+    </div>
+
+    <div class="filter-bar glass-subpanel">
+      <select id="industryFilter" onchange="renderFlyers()">
+        <option value="ALL">All Industries</option>
+        <option value="AI & Tech">AI & Tech</option>
+        <option value="Startups">Startups</option>
+        <option value="Finance">Finance & VC</option>
+        <option value="Design">Product & Design</option>
+      </select>
+
+      <select id="vibeFilter" onchange="renderFlyers()">
+        <option value="ALL">All Conversation Vibes</option>
+        <option value="Brainstorm">Deep Brainstorm</option>
+        <option value="Casual">Casual Chat</option>
+        <option value="Takeoff Only">Chat at Takeoff, Work Mid-Flight</option>
+      </select>
+
+      <label class="toggle-check">
+        <input type="checkbox" id="sameGenderFilter" onchange="renderFlyers()" />
+        <span>Same-Gender Only</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="desktop-split-workspace">
+    <div id="flyerGrid" class="flyer-grid-desktop"></div>
+
+    <aside class="glass-panel seat-sidebar">
+      <div class="seat-sidebar-header">
+        <span class="badge-pill" id="seatStatusBadge">Awaiting Mutual Match</span>
+        <h3 id="seatPanelTitle">A320 Seat-Pair Coordinator</h3>
+        <p class="muted" id="seatPanelSub">Click "Request to Connect" on any flyer card to unlock adjacent seat selection.</p>
+      </div>
+
+      <div class="cabin-legend">
+        <span><i class="dot open"></i> Open</span>
+        <span><i class="dot picked"></i> Your Pair (<strong id="selectedSeatPairText">14A & 14B</strong>)</span>
+      </div>
+
+      <div id="seatMap" class="seat-map"></div>
+
+      <div class="seat-actions">
+        <button class="glass-pill-btn primary-btn full-width" onclick="copySeatPlan()">Copy Seat Plan for Web Check-In</button>
+      </div>
+
+      <div id="ephemeralChatBox" class="chat-box glass-subpanel hidden">
+        <div class="chat-header">
+          <strong>Gate Meetup Chat</strong>
+          <span class="small-label">Auto-deletes 24h post-landing</span>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="e.g., Grab coffee at Gate 12?" required />
+          <button type="submit" class="glass-pill-btn primary-btn">Send</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</section>

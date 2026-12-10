@@ -1,0 +1,42 @@
+<div id="supportOverlay" class="support-liquid-overlay hidden">
+  <div class="glass-panel support-overlay-card">
+    <div class="drawer-header">
+      <span class="badge-pill">24/7 Flight Desk</span>
+      <button class="glass-pill-btn ghost-btn" onclick="closeSupportOverlay()">✕ Close</button>
+    </div>
+
+    <div class="support-grid-inner">
+      <div>
+        <h2>Help & Customer Support</h2>
+        <p class="muted" style="margin-top: 10px;">
+          Stuck at airport security, flight delayed, or need an instant match refund? Reach our live operations desk.
+        </p>
+        <div class="support-meta">
+          <p><strong>WhatsApp Flight Desk:</strong> +91 98765 43210</p>
+          <p><strong>Support Email:</strong> support@nextseat.in</p>
+          <p><strong>Average Response Time:</strong> Under 4 minutes</p>
+        </div>
+      </div>
+
+      <form id="supportForm" class="stack-form">
+        <div class="two-input-row">
+          <label>Your Email or Phone
+            <input type="text" placeholder="you@domain.com" required />
+          </label>
+          <label>Issue Category
+            <select>
+              <option>Seat Coordination Help</option>
+              <option>Instant ₹299 Refund</option>
+              <option>Safety / Report a Flyer</option>
+              <option>Airline Partnership</option>
+            </select>
+          </label>
+        </div>
+        <label>Message & Flight Number
+          <textarea rows="3" placeholder="Share your flight number (e.g., 6E-5312) and how we can help..." required></textarea>
+        </label>
+        <button type="submit" class="glass-pill-btn primary-btn">Submit Support Ticket</button>
+      </form>
+    </div>
+  </div>
+</div>

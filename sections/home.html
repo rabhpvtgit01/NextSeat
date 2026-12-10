@@ -1,0 +1,74 @@
+<section id="home" class="section">
+  <div class="glass-panel hero-desktop">
+
+    <div class="hero-top-row">
+      <div class="hero-copy">
+        <!-- Uniformly Spaced 3-Line Top Stack -->
+        <div class="hero-top-stack">
+          <!-- Line 1: Pill-Shaped Icon -->
+          <div>
+            <span class="pill-icon-badge hero-pill-icon">
+              <svg width="24" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3v10h8l3 4" />
+                <path d="M5 8h7" />
+                <path d="M16 3l4 3-4 3" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Line 2: Brand Name + Tagline -->
+          <div class="hero-brand-line">
+            <span class="hero-brand-title">NextSeat</span>
+            <span class="hero-brand-dot">•</span>
+            <span class="hero-brand-tagline">Same flight. Right seat.</span>
+          </div>
+
+          <!-- Line 3: Active Business Corridors Pill -->
+          <div>
+            <span class="badge-pill">🇮🇳 Active Business Corridors: BLR ↔ BOM • DEL ↔ BLR • DEL ↔ BOM</span>
+          </div>
+        </div>
+
+        <h1>Turn Dead Flight Time Into Your Next High-Value Connection.</h1>
+        <p class="subtitle">
+          Discover verified founders, operators, and builders booked on your exact flight.
+          Match via double opt-in and lock adjacent seats together during airline web check-in.
+        </p>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="glass-subpanel kpi-card">
+          <span class="kpi-num">₹299</span>
+          <span class="kpi-label">Refundable Hold</span>
+        </div>
+        <div class="glass-subpanel kpi-card">
+          <span class="kpi-num">100%</span>
+          <span class="kpi-label">Double Opt-In</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="flightSearchForm" class="flight-bar-desktop glass-subpanel">
+      <div class="input-group">
+        <label>Select Flight & Route</label>
+        <select id="flightSelect">
+          <option value="6E-5312">6E-5312 • Bengaluru (BLR) → Mumbai (BOM) • 08:30 AM</option>
+          <option value="AI-805">AI-805 • New Delhi (DEL) → Bengaluru (BLR) • 06:15 PM</option>
+          <option value="QP-1124">QP-1124 • Mumbai (BOM) → New Delhi (DEL) • 09:45 AM</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Departure Date</label>
+        <input type="date" id="flightDate" required />
+      </div>
+      <div class="input-group">
+        <label>Cabin Class</label>
+        <select id="cabinSelect">
+          <option value="Economy">Economy (Airbus A320 3-3)</option>
+          <option value="Business">Stretch / Business Class</option>
+        </select>
+      </div>
+      <button type="submit" class="glass-pill-btn primary-btn search-cta">Find Co-Flyers →</button>
+    </form>
+  </div>
+</section>

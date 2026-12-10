@@ -1,0 +1,166 @@
+<!-- Profile Drawer (Shown after user logs in or signs up) -->
+<aside id="profileDrawer" class="glass-panel profile-drawer hidden">
+  <div class="drawer-header">
+    <h3>NextSeat Flyer Profile</h3>
+    <button class="icon-close" onclick="toggleProfileDrawer()">✕</button>
+  </div>
+
+  <div class="avatar-section">
+    <img id="drawerAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" class="large-avatar" />
+    <div>
+      <p class="small-label">Select Profile Avatar:</p>
+      <div class="avatar-options">
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" onclick="changeAvatar(this.src)" />
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Aarav" onclick="changeAvatar(this.src)" />
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Ananya" onclick="changeAvatar(this.src)" />
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Vikram" onclick="changeAvatar(this.src)" />
+      </div>
+    </div>
+  </div>
+
+  <form id="profileForm" class="stack-form">
+    <label>Full Name
+      <input type="text" id="profName" value="Saurabh Nandan" required />
+    </label>
+    <label>Role & Company
+      <input type="text" id="profRole" value="CEO & Head Frontend Dev" required />
+    </label>
+    <label>Verification Status
+      <div class="verified-badge">✓ LinkedIn Verified Flyer</div>
+    </label>
+    <button type="submit" class="glass-pill-btn primary-btn full-width">Save Profile</button>
+    <button type="button" class="glass-pill-btn ghost-btn full-width" onclick="logoutUser()">Log Out</button>
+  </form>
+</aside>
+
+<!-- 1. FULL-SCREEN LIQUID OVERLAY: CONTINUE (LOG IN & SIGN UP) -->
+<div id="authModal" class="support-liquid-overlay hidden">
+  <div class="glass-panel auth-modal-expanded">
+    <div class="drawer-header">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Log In</button>
+        <button id="tabSignup" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+      <button class="glass-pill-btn ghost-btn" onclick="closeAuthOverlay()">✕ Close</button>
+    </div>
+
+    <p class="muted" style="margin-bottom: 18px;" id="authSubtitle">
+      Welcome back to NextSeat. Enter your verified flyer credentials to continue.
+    </p>
+
+    <form id="authForm" class="stack-form">
+      <div id="signupNameField" class="hidden">
+        <label>Full Name
+          <input type="text" id="authNameInput" placeholder="e.g., Saurabh Nandan" />
+        </label>
+      </div>
+      <label>Work or LinkedIn Email
+        <input type="email" id="authEmailInput" placeholder="saurabh@nextseat.in" required />
+      </label>
+      <label>Password
+        <input type="password" placeholder="••••••••" required />
+      </label>
+      <button type="submit" id="authSubmitBtn" class="glass-pill-btn primary-btn full-width" style="margin-top: 6px;">
+        Log In to NextSeat
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- 2. FULL-SCREEN LIQUID OVERLAY: YEARLY SUBSCRIPTION PLANS -->
+<div id="subscriptionOverlay" class="support-liquid-overlay hidden">
+  <div class="glass-panel sub-overlay-card">
+    <div class="drawer-header">
+      <div>
+        <span class="badge-pill">👑 NextSeat Annual Membership</span>
+        <h2 style="margin-top: 10px;">Choose Your Yearly Flyer Plan</h2>
+      </div>
+      <button class="glass-pill-btn ghost-btn" onclick="closeSubscriptionOverlay()">✕ Close</button>
+    </div>
+
+    <p class="muted" style="margin-bottom: 24px;">
+      Unlimited flight seat-pairing, priority cabin matching, and zero per-flight ₹299 holds all year long.
+    </p>
+
+    <div class="three-col-grid">
+      <!-- Plan 1: Rs. 5000 Yearly -->
+      <div class="glass-subpanel sub-plan-card">
+        <div>
+          <span class="mini-tag">STANDARD YEARLY</span>
+          <h3 style="margin-top: 12px;">Annual Pro Pass</h3>
+          <p class="price" style="margin: 10px 0;">₹5,000 <span>/ year</span></p>
+          <ul class="sub-list">
+            <li>✓ Unlimited flight matches for 12 months</li>
+            <li>✓ Priority A320 / B737 seat-pair locking</li>
+            <li>✓ Verified Founder & Builder badge</li>
+            <li>✓ Pay via UPI, NetBanking, or Debit Card</li>
+          </ul>
+        </div>
+        <button class="glass-pill-btn primary-btn full-width" onclick="selectSubscription('Annual Pro Pass (₹5,000/yr)')">
+          Select ₹5,000 Plan
+        </button>
+      </div>
+
+      <!-- Plan 2: Rs. 4000 Yearly with Partner Bank Credit Cards -->
+      <div class="glass-subpanel sub-plan-card featured-plan">
+        <div>
+          <span class="badge-pill">SAVE ₹1,000 • BANK OFFER</span>
+          <h3 style="margin-top: 12px;">Partner Credit Card Yearly</h3>
+          <p class="price" style="margin: 10px 0;">₹4,000 <span>/ year</span></p>
+          <ul class="sub-list">
+            <li>✓ Instant ₹1,000 off with partner credit cards</li>
+            <li>✓ All Annual Pro Pass benefits included</li>
+            <li>✓ Complimentary airport lounge coffee voucher</li>
+          </ul>
+
+          <label class="sub-input-label">Select Partner Bank Credit Card:
+            <select id="partnerBankSelect">
+              <option value="HDFC Bank Credit Card">HDFC Bank Credit Card</option>
+              <option value="ICICI Bank Credit Card">ICICI Bank Credit Card</option>
+              <option value="Axis Bank Credit Card">Axis Bank Credit Card</option>
+              <option value="SBI Card">SBI Card</option>
+              <option value="Kotak Mahindra Credit Card">Kotak Mahindra Credit Card</option>
+            </select>
+          </label>
+        </div>
+        <button class="glass-pill-btn primary-btn full-width" onclick="selectCardSubscription()">
+          Pay ₹4,000 with Credit Card
+        </button>
+      </div>
+
+      <!-- Plan 3: EMI Option with Other Banks (+1% interest every 3 months) -->
+      <div class="glass-subpanel sub-plan-card">
+        <div>
+          <span class="mini-tag">FLEXIBLE EMI • OTHER BANKS</span>
+          <h3 style="margin-top: 12px;">Other Banks EMI Plan</h3>
+          <p class="price" style="margin: 10px 0;" id="emiMonthlyDisplay">₹1,683 <span>/ mo</span></p>
+          <p class="muted" style="font-size: 0.82rem; margin-bottom: 10px;" id="emiBreakdownText">
+            Base ₹5,000 + 1% interest (₹50) = ₹5,050 total
+          </p>
+
+          <label class="sub-input-label">Other Bank Name:
+            <select id="otherBankSelect">
+              <option value="Bank of Baroda">Bank of Baroda</option>
+              <option value="Punjab National Bank">Punjab National Bank</option>
+              <option value="IndusInd Bank">IndusInd Bank</option>
+              <option value="Yes Bank">Yes Bank</option>
+              <option value="Federal Bank">Federal Bank</option>
+            </select>
+          </label>
+
+          <label class="sub-input-label" style="margin-top: 10px;">EMI Tenure (+1% interest every 3 months):
+            <select id="emiTenureSelect" onchange="calculateEMI()">
+              <option value="3">3 Months (1% Interest)</option>
+              <option value="6">6 Months (2% Interest)</option>
+              <option value="9">9 Months (3% Interest)</option>
+              <option value="12">12 Months (4% Interest)</option>
+            </select>
+          </label>
+        </div>
+        <button class="glass-pill-btn ghost-btn full-width" onclick="selectEMISubscription()">
+          Start Other Bank EMI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

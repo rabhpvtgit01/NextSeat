@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextSeat — Same flight. Right seat.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/nextseat-icon.svg" />
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Ambient Liquid Glass Orbs -->
+  <div class="liquid-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Overlays & Top Navigation -->
+  <div id="slot-navbar"></div>
+  <div id="slot-auth-profile"></div>
+  <div id="slot-support"></div>
+
+  <!-- Main Scrolling Page (Help & Support removed from here) -->
+  <main class="desktop-container">
+    <div id="slot-home"></div>
+    <div id="slot-filter"></div>
+    <div id="slot-offers"></div>
+    <div id="slot-faq"></div>
+    <div id="slot-about"></div>
+  </main>
+
+  <div id="toast" class="glass-panel toast hidden"></div>
+
+  <footer class="footer">
+    <p>© 2026 NextSeat India • Same flight. Right seat.</p>
+  </footer>
+
+  <!-- Section Loader + Scripts -->
+  <script>
+    async function loadSections() {
+      const sections = [
+        ["slot-navbar", "sections/navbar.html"],
+        ["slot-auth-profile", "sections/auth-profile.html"],
+        ["slot-support", "sections/support.html"],
+        ["slot-home", "sections/home.html"],
+        ["slot-filter", "sections/filter.html"],
+        ["slot-offers", "sections/offers.html"],
+        ["slot-faq", "sections/faq.html"],
+        ["slot-about", "sections/about.html"]
+      ];
+
+      await Promise.all(
+        sections.map(async ([slotId, filePath]) => {
+          const res = await fetch(filePath);
+          document.getElementById(slotId).innerHTML = await res.text();
+        })
+      );
+
+      const brandRes = await fetch("components/brand-badge.html");
+      const heroBrandSlot = document.getElementById("slot-hero-brand");
+      if (heroBrandSlot) {
+        heroBrandSlot.innerHTML = await brandRes.text();
+      }
+
+      initTheme();
+      initFilterAndSeats();
+      initAuthAndSupport();
+    }
+    loadSections();
+  </script>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/filter-seats.js"></script>
+  <script src="scripts/auth-support.js"></script>
+</body>
+</html>

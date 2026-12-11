@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>NextSeat — Same flight. Right seat.</title>
   <link rel="icon" type="image/svg+xml" href="assets/nextseat-icon.svg" />
   <link rel="stylesheet" href="styles/theme.css" />
@@ -49,7 +49,7 @@
     <p>© 2026 NextSeat India • Same flight. Right seat.</p>
   </footer>
 
-  <!-- Section Loader + Scripts -->
+  <!-- Fault-Tolerant Section Loader + Scripts -->
   <script>
     async function loadSections() {
       const sections = [
@@ -70,24 +70,33 @@
         ["slot-connect-devs", "extra-sections/connect-devs.html"]
       ];
 
-      await Promise.all(
+      await Promise.allSettled(
         sections.map(async ([slotId, filePath]) => {
-          const res = await fetch(filePath);
-          document.getElementById(slotId).innerHTML = await res.text();
+          try {
+            const res = await fetch(filePath);
+            if (res.ok) {
+              const target = document.getElementById(slotId);
+              if (target) target.innerHTML = await res.text();
+            }
+          } catch (err) {
+            console.warn("Section load skipped:", filePath, err);
+          }
         })
       );
 
-      const brandRes = await fetch("components/brand-badge.html");
-      const heroBrandSlot = document.getElementById("slot-hero-brand");
-      if (heroBrandSlot) {
-        heroBrandSlot.innerHTML = await brandRes.text();
-      }
+      try {
+        const brandRes = await fetch("components/brand-badge.html");
+        const heroBrandSlot = document.getElementById("slot-hero-brand");
+        if (brandRes.ok && heroBrandSlot) {
+          heroBrandSlot.innerHTML = await brandRes.text();
+        }
+      } catch (err) {}
 
-      initTheme();
-      initFilterAndSeats();
-      initAuthAndSupport();
-      initAirplaneScroll();
-      initCursorGlow();
+      if (typeof initTheme === "function") initTheme();
+      if (typeof initFilterAndSeats === "function") initFilterAndSeats();
+      if (typeof initAuthAndSupport === "function") initAuthAndSupport();
+      if (typeof initAirplaneScroll === "function") initAirplaneScroll();
+      if (typeof initCursorGlow === "function") initCursorGlow();
     }
 
     function quickLoadRoute(flightCode, routeLabel) {

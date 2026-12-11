@@ -364,3 +364,21 @@ body {
     z-index: 300;
   }
 }
+
+
+
+
+
+
+
+
+/* =========================================================
+   HIDE AIRPLANE FLIGHT-PATH HUD ON MOBILE SCREENS
+========================================================= */
+@media (max-width: 900px) {
+  #flightScrollHud,
+  .flight-scroll-hud {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

@@ -1,8 +1,9 @@
 <header class="glass-nav-wrapper">
-  <nav class="glass-nav">
-    <a href="#home" class="brand">
-      <span class="pill-icon-badge">
-        <svg width="20" height="16" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <nav class="glass-nav-split">
+    <!-- Separate Left Pill: NextSeat Icon + Brand Name + Tagline -->
+    <a href="#home" class="brand brand-pill-container">
+      <span class="pill-icon-badge logo-badge-xl">
+        <svg width="46" height="36" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 3v10h8l3 4" />
           <path d="M5 8h7" />
           <path d="M16 3l4 3-4 3" />
@@ -14,48 +15,51 @@
       </div>
     </a>
 
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#filter">Filter</a></li>
-      <li><a href="#offers">Offers</a></li>
-      <li><a href="#about">About</a></li>
-      <li>
-        <button id="walletNavBtn" class="glass-pill-btn ghost-btn" onclick="openWalletOverlay()">
-          <span>Wallet</span>
+    <!-- Separate Right Pill: All Navigation & Action Buttons -->
+    <div class="nav-right-pill-container">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#filter">Filter</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#about">About</a></li>
+        <li>
+          <button id="walletNavBtn" class="glass-pill-btn ghost-btn" onclick="openWalletOverlay()">
+            <span>Wallet</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Services Pill Button -->
+        <button id="servicesNavBtn" class="glass-pill-btn ghost-btn" onclick="openServicesOverlay()">
+          <span>Services</span>
         </button>
-      </li>
-    </ul>
 
-    <div class="nav-actions">
-      <!-- Services Pill Button -->
-      <button id="servicesNavBtn" class="glass-pill-btn ghost-btn" onclick="openServicesOverlay()">
-        <span>Services</span>
-      </button>
-
-      <!-- Theme Toggle Pill Button -->
-      <button id="themeToggle" class="glass-pill-btn theme-btn" title="Switch Light/Dark Theme">
-        <span id="themeIcon">☀️</span>
-        <span id="themeLabel">Light Mode</span>
-      </button>
-
-      <!-- Subscription Pill Button -->
-      <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay()">
-        <span>👑</span>
-        <span>Subscription</span>
-      </button>
-
-      <!-- Continue Pill Button -->
-      <div id="authButtons" class="auth-group">
-        <button id="continueNavBtn" class="glass-pill-btn primary-btn" onclick="openAuthOverlay()">
-          <span>Continue</span>
+        <!-- Theme Toggle Pill Button -->
+        <button id="themeToggle" class="glass-pill-btn theme-btn" title="Switch Light/Dark Theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light Mode</span>
         </button>
-      </div>
 
-      <!-- Profile Avatar Chip -->
-      <div id="profileTrigger" class="profile-chip hidden" onclick="toggleProfileDrawer()">
-        <img id="navAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" />
-        <span id="navUserName">Flyer</span>
-        <span>▾</span>
+        <!-- Subscription Pill Button -->
+        <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay()">
+          <span>👑</span>
+          <span>Subscription</span>
+        </button>
+
+        <!-- Continue Pill Button -->
+        <div id="authButtons" class="auth-group">
+          <button id="continueNavBtn" class="glass-pill-btn primary-btn" onclick="openAuthOverlay()">
+            <span>Continue</span>
+          </button>
+        </div>
+
+        <!-- Profile Avatar Chip -->
+        <div id="profileTrigger" class="profile-chip hidden" onclick="toggleProfileDrawer()">
+          <img id="navAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" />
+          <span id="navUserName">Flyer</span>
+          <span>▾</span>
+        </div>
       </div>
     </div>
   </nav>

@@ -1,0 +1,76 @@
+<section id="corridors" class="section">
+  <div class="section-header">
+    <div>
+      <span class="badge-pill">🇮🇳 Live Domestic Network</span>
+      <h2 style="margin-top: 10px;">Active Business Flight Corridors</h2>
+    </div>
+    <p class="muted" style="max-width: 440px;">
+      Tap any corridor below to load its active flight directly into the seat-pairing workspace above.
+    </p>
+  </div>
+
+  <div class="corridors-three-grid">
+    <!-- Corridor 1: BLR <-> BOM -->
+    <div class="glass-panel corridor-card">
+      <div class="corridor-route-header">
+        <span class="airport-code-pill">BLR</span>
+        <div class="flight-line-connector">✈ 1h 45m</div>
+        <span class="airport-code-pill">BOM</span>
+      </div>
+      <div>
+        <h3>Bengaluru ↔ Mumbai</h3>
+        <p class="muted" style="margin-top: 6px;">India's busiest SaaS, fintech, and venture capital shuttle with 42+ verified flyers daily.</p>
+      </div>
+      <div class="corridor-meta-pills">
+        <span class="mini-tag">Flight 6E-5312</span>
+        <span class="mini-tag">Peak: 08:30 AM</span>
+        <span class="mini-tag">18 Active Flyers</span>
+      </div>
+      <button class="glass-pill-btn primary-btn full-width" onclick="quickLoadRoute('6E-5312', 'Bengaluru (BLR) → Mumbai (BOM)')">
+        Load BLR → BOM Flight
+      </button>
+    </div>
+
+    <!-- Corridor 2: DEL <-> BLR -->
+    <div class="glass-panel corridor-card">
+      <div class="corridor-route-header">
+        <span class="airport-code-pill">DEL</span>
+        <div class="flight-line-connector">✈ 2h 45m</div>
+        <span class="airport-code-pill">BLR</span>
+      </div>
+      <div>
+        <h3>New Delhi ↔ Bengaluru</h3>
+        <p class="muted" style="margin-top: 6px;">Deep-tech founders, AI engineers, and product leaders connecting across North–South tech hubs.</p>
+      </div>
+      <div class="corridor-meta-pills">
+        <span class="mini-tag">Flight AI-805</span>
+        <span class="mini-tag">Peak: 06:15 PM</span>
+        <span class="mini-tag">24 Active Flyers</span>
+      </div>
+      <button class="glass-pill-btn primary-btn full-width" onclick="quickLoadRoute('AI-805', 'New Delhi (DEL) → Bengaluru (BLR)')">
+        Load DEL → BLR Flight
+      </button>
+    </div>
+
+    <!-- Corridor 3: BOM <-> DEL -->
+    <div class="glass-panel corridor-card">
+      <div class="corridor-route-header">
+        <span class="airport-code-pill">BOM</span>
+        <div class="flight-line-connector">✈ 2h 10m</div>
+        <span class="airport-code-pill">DEL</span>
+      </div>
+      <div>
+        <h3>Mumbai ↔ New Delhi</h3>
+        <p class="muted" style="margin-top: 6px;">Policy makers, enterprise operators, and D2C brand builders networking mid-flight.</p>
+      </div>
+      <div class="corridor-meta-pills">
+        <span class="mini-tag">Flight QP-1124</span>
+        <span class="mini-tag">Peak: 09:45 AM</span>
+        <span class="mini-tag">15 Active Flyers</span>
+      </div>
+      <button class="glass-pill-btn primary-btn full-width" onclick="quickLoadRoute('QP-1124', 'Mumbai (BOM) → New Delhi (DEL)')">
+        Load BOM → DEL Flight
+      </button>
+    </div>
+  </div>
+</section>

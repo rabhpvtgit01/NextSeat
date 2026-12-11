@@ -394,3 +394,23 @@ function showToast(msg) {
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
 }
+
+
+
+/* =========================================================
+   CONNECT WITH THE DEVELOPERS PILL TOGGLE
+========================================================= */
+function toggleConnectDevsOptions() {
+  const optionsBox = document.getElementById("connectDevsOptions");
+  const triggerBtn = document.getElementById("connectDevsTrigger");
+  const chevron = document.getElementById("connectDevsChevron");
+  if (!optionsBox) return;
+
+  const isHidden = optionsBox.classList.toggle("hidden");
+  if (triggerBtn) triggerBtn.setAttribute("aria-expanded", String(!isHidden));
+  if (chevron) chevron.textContent = isHidden ? "▾" : "▴";
+
+  if (!isHidden) {
+    optionsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}

@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/nextseat-icon.svg" />
   <link rel="stylesheet" href="styles/theme.css" />
   <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="extra-sections/extra-sections.css" />
   <link rel="stylesheet" href="effects/cursor-glow.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,20 +21,25 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Overlays & Top Navigation -->
+  <!-- Fixed Pill Navigation & Full-Screen Overlays -->
   <div id="slot-navbar"></div>
   <div id="slot-auth-profile"></div>
   <div id="slot-wallet"></div>
   <div id="slot-services"></div>
   <div id="slot-support"></div>
 
-  <!-- Main Scrolling Page -->
+  <!-- Main Scrollable Page -->
   <main class="desktop-container">
     <div id="slot-home"></div>
+    <div id="slot-how-it-works"></div>
     <div id="slot-filter"></div>
+    <div id="slot-corridors"></div>
     <div id="slot-offers"></div>
+    <div id="slot-safety-stories"></div>
     <div id="slot-faq"></div>
+    <div id="slot-tech-architecture"></div>
     <div id="slot-about"></div>
+    <div id="slot-connect-devs"></div>
   </main>
 
   <div id="toast" class="glass-panel toast hidden"></div>
@@ -52,10 +58,15 @@
         ["slot-services", "sections/services.html"],
         ["slot-support", "sections/support.html"],
         ["slot-home", "sections/home.html"],
+        ["slot-how-it-works", "extra-sections/how-it-works.html"],
         ["slot-filter", "sections/filter.html"],
+        ["slot-corridors", "extra-sections/corridors.html"],
         ["slot-offers", "sections/offers.html"],
+        ["slot-safety-stories", "extra-sections/safety-stories.html"],
         ["slot-faq", "sections/faq.html"],
-        ["slot-about", "sections/about.html"]
+        ["slot-tech-architecture", "extra-sections/tech-architecture.html"],
+        ["slot-about", "sections/about.html"],
+        ["slot-connect-devs", "extra-sections/connect-devs.html"]
       ];
 
       await Promise.all(
@@ -77,6 +88,19 @@
       initAirplaneScroll();
       initCursorGlow();
     }
+
+    function quickLoadRoute(flightCode, routeLabel) {
+      const selectEl = document.getElementById("flightSelect");
+      const badgeEl = document.getElementById("activeFlightBadge");
+      if (selectEl) selectEl.value = flightCode;
+      if (badgeEl) badgeEl.textContent = `Flight ${flightCode} • ${routeLabel}`;
+      const filterSection = document.getElementById("filter");
+      if (filterSection) filterSection.scrollIntoView({ behavior: "smooth" });
+      if (typeof showToast === "function") {
+        showToast(`Loaded Flight ${flightCode} (${routeLabel})!`);
+      }
+    }
+
     loadSections();
   </script>
   <script src="scripts/theme.js"></script>

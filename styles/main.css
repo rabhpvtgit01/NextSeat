@@ -761,3 +761,277 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     display: none;
   }
 }
+
+
+
+
+/* =========================================================
+   DOUBLE-SIZED NEXTSEAT LOGO & MIDDLE-ALIGNED RIGHT PILLS
+========================================================= */
+.glass-nav {
+  max-width: 1460px;
+  padding: 14px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Double-Sized Logo Pill & Typography */
+.brand.brand-double {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.logo-badge-double {
+  padding: 13px 24px;
+  border-radius: 999px;
+}
+
+.brand.brand-double .nav-brand-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.brand.brand-double .nav-brand-sub {
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+/* Right-Side Cluster Vertically Centered with Logo Middle */
+.nav-right-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-right-cluster .nav-links,
+.nav-right-cluster .nav-actions,
+.nav-right-cluster .auth-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   XL PILL-SHAPED ICON & SINGLE-LINE RIGHT-ALIGNED NAVBAR
+========================================================= */
+.glass-nav-wrapper {
+  padding: 0 18px;
+}
+
+.glass-nav {
+  max-width: 1560px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+/* Larger Pill-Shaped NextSeat Icon */
+.brand.brand-double {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.logo-badge-xl {
+  padding: 14px 28px;
+  border-radius: 999px;
+}
+
+.brand.brand-double .nav-brand-name {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.brand.brand-double .nav-brand-sub {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* Force All Right Buttons Into One Single Horizontal Line */
+.nav-right-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.nav-right-cluster .nav-links,
+.nav-right-cluster .nav-actions,
+.nav-right-cluster .auth-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.nav-right-cluster .nav-links a,
+.nav-right-cluster .glass-pill-btn {
+  padding: 8px 13px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+
+
+
+
+/* =========================================================
+   TOP BREATHING SPACE & SEPARATE BRAND PILL + NAV PILL
+========================================================= */
+.glass-nav-wrapper {
+  position: sticky;
+  top: 22px;
+  z-index: 100;
+  margin-top: 22px;
+  padding: 0 24px;
+}
+
+.glass-nav-split {
+  max-width: 1580px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+/* 1. Separate Left Brand Pill (Icon + NextSeat + Tagline) */
+.brand-pill-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px 10px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.brand-pill-container:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.logo-badge-xl {
+  padding: 12px 24px;
+  border-radius: 999px;
+}
+
+.brand-pill-container .nav-brand-name {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-pill-container .nav-brand-sub {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* 2. Separate Right Pill (All Buttons Aligned in One Line) */
+.nav-right-pill-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.nav-right-pill-container .nav-links,
+.nav-right-pill-container .nav-actions,
+.nav-right-pill-container .auth-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.nav-right-pill-container .nav-links a,
+.nav-right-pill-container .glass-pill-btn {
+  padding: 8px 13px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   FIXED TOP NAVBAR (PAGE SCROLLS SMOOTHLY BEHIND IT)
+========================================================= */
+.glass-nav-wrapper {
+  position: fixed;
+  top: 22px;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  margin-top: 0;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+/* Re-enable clicks only on the two floating pills so gaps between them let page interactions pass through */
+.brand-pill-container,
+.nav-right-pill-container {
+  pointer-events: auto;
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+}
+
+/* Offset main page top padding so Home section starts cleanly below the fixed header */
+.desktop-container {
+  padding-top: 125px;
+}
+
+/* Keep sticky cabin sidebar tucked cleanly below the fixed header */
+.seat-sidebar {
+  top: 125px;
+}

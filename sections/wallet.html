@@ -1,0 +1,109 @@
+<div id="walletOverlay" class="support-liquid-overlay hidden">
+  <div class="glass-panel wallet-overlay-card">
+    <div class="drawer-header">
+      <div class="wallet-header-left">
+        <span class="badge-pill">💳 NextSeat Instant Wallet</span>
+        <h2 style="margin-top: 8px;">Flyer Wallet & Instant Top-Up</h2>
+      </div>
+      <div class="wallet-header-right">
+        <div class="glass-subpanel wallet-balance-pill">
+          <span class="small-label">Available Balance</span>
+          <strong id="walletBalanceDisplay">₹500</strong>
+        </div>
+        <button class="glass-pill-btn ghost-btn" onclick="closeWalletOverlay()">✕ Close</button>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-bottom: 20px;">
+      Pre-load your NextSeat Wallet for 1-tap flight seat holds, instant UPI refunds, and zero payment gateway delays at the airport.
+    </p>
+
+    <!-- Quick Amount Selector Pills -->
+    <div class="wallet-amount-row">
+      <span class="small-label">Quick Select Amount:</span>
+      <div class="amount-pills">
+        <button type="button" class="glass-pill-btn ghost-btn amount-chip active-chip" onclick="setWalletAmount(500, this)">+ ₹500</button>
+        <button type="button" class="glass-pill-btn ghost-btn amount-chip" onclick="setWalletAmount(1000, this)">+ ₹1,000</button>
+        <button type="button" class="glass-pill-btn ghost-btn amount-chip" onclick="setWalletAmount(2500, this)">+ ₹2,500</button>
+        <button type="button" class="glass-pill-btn ghost-btn amount-chip" onclick="setWalletAmount(5000, this)">+ ₹5,000</button>
+      </div>
+      <div class="custom-amount-box">
+        <input type="number" id="walletCustomAmount" value="500" min="100" step="100" placeholder="Enter ₹ amount" />
+      </div>
+    </div>
+
+    <!-- 3 Top-Up Payment Methods -->
+    <div class="three-col-grid" style="margin-top: 18px;">
+      <!-- 1. Add Money Using UPI -->
+      <div class="glass-subpanel wallet-method-card">
+        <div>
+          <span class="pill-icon-badge">⚡</span>
+          <h4 style="margin-top: 12px;">Add Using UPI ID</h4>
+          <p class="muted">Instant zero-fee transfer from any valid UPI handle.</p>
+          <input type="text" id="walletUpiInput" placeholder="e.g., saurabh@okicici" style="margin-top: 12px;" />
+        </div>
+        <button type="button" class="glass-pill-btn primary-btn full-width" onclick="addMoneyToWallet('UPI ID')">
+          Add via UPI
+        </button>
+      </div>
+
+      <!-- 2. Bank Transfer (IMPS / NEFT) -->
+      <div class="glass-subpanel wallet-method-card">
+        <div>
+          <span class="pill-icon-badge">🏦</span>
+          <h4 style="margin-top: 12px;">Bank Transfer</h4>
+          <p class="muted">Direct IMPS / NEFT transfer from your linked savings or current account.</p>
+          <select id="walletBankSelect" style="margin-top: 12px;">
+            <option value="HDFC Bank">HDFC Bank •••• 4821</option>
+            <option value="ICICI Bank">ICICI Bank •••• 9034</option>
+            <option value="State Bank of India">State Bank of India •••• 1190</option>
+            <option value="Axis Bank">Axis Bank •••• 7742</option>
+          </select>
+        </div>
+        <button type="button" class="glass-pill-btn primary-btn full-width" onclick="addMoneyToWallet('Bank Transfer')">
+          Transfer from Bank
+        </button>
+      </div>
+
+      <!-- 3. Add Using UPI App -->
+      <div class="glass-subpanel wallet-method-card">
+        <div>
+          <span class="pill-icon-badge">📲</span>
+          <h4 style="margin-top: 12px;">Add Using UPI App</h4>
+          <p class="muted">One-tap approval via GPay, PhonePe, Paytm, or BHIM UPI.</p>
+          <select id="walletAppSelect" style="margin-top: 12px;">
+            <option value="Google Pay (GPay)">Google Pay (GPay)</option>
+            <option value="PhonePe">PhonePe</option>
+            <option value="Paytm UPI">Paytm UPI</option>
+            <option value="BHIM / CRED UPI">BHIM / CRED UPI</option>
+          </select>
+        </div>
+        <button type="button" class="glass-pill-btn primary-btn full-width" onclick="addMoneyToWallet('UPI App')">
+          Open App & Pay
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Pill-Shaped "Rizz Deal" Button & Offer Reveal -->
+    <div class="rizz-deal-footer">
+      <button type="button" id="rizzDealBtn" class="rizz-deal-pill" onclick="toggleRizzDealOffer()">
+        <span>🔥</span>
+        <span>Rizz Deal</span>
+        <span class="rizz-arrow" id="rizzArrow">▾</span>
+      </button>
+
+      <div id="rizzDealOfferBox" class="glass-subpanel rizz-offer-card hidden">
+        <div class="rizz-offer-content">
+          <span class="badge-pill">✨ EXCLUSIVE WALLET REWARD</span>
+          <h4>Get 5% Off using Wallet to pay after 15 days of adding the money!</h4>
+          <p class="muted">
+            Keep your added funds in your NextSeat Wallet for 15 days and unlock an automatic <strong>5% instant discount</strong> on all flight seat-pair passes and annual subscriptions.
+          </p>
+        </div>
+        <button type="button" class="glass-pill-btn primary-btn" onclick="activateRizzDeal()">
+          Activate 5% Deal
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

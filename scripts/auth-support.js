@@ -38,8 +38,18 @@ function initAuthAndSupport() {
     });
   }
 
-  // Initialize EMI display values
-  calculateEMI();
+  const improveForm = document.getElementById("improveForm");
+  if (improveForm) {
+    improveForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.reset();
+      toggleImproveBox();
+      closeServicesOverlay();
+      showToast("Thank you! Your suggestion has been sent to Saurabh & Ansh.");
+    });
+  }
+
+  updateSubscriptionPrices();
 }
 
 /* =========================================================
@@ -82,13 +92,14 @@ function liquidOpen(overlayId, btnId) {
   };
 }
 
-function liquidClose(overlayId, btnId) {
+function liquidClose(overlayId, btnId, callback) {
   const overlay = document.getElementById(overlayId);
   const btn = document.getElementById(btnId);
   if (!overlay || isOverlayAnimating) return;
 
   if (!btn) {
     overlay.classList.add("hidden");
+    if (callback) callback();
     return;
   }
 
@@ -117,18 +128,120 @@ function liquidClose(overlayId, btnId) {
     overlay.classList.add("hidden");
     overlay.style.clipPath = "none";
     isOverlayAnimating = false;
+    if (callback) callback();
   };
 }
 
-/* 1. Help & Support Overlay */
-function openSupportOverlay() {
-  liquidOpen("supportOverlay", "supportNavBtn");
-}
-function closeSupportOverlay() {
-  liquidClose("supportOverlay", "supportNavBtn");
+/* =========================================================
+   WALLET OVERLAY, TOP-UP METHODS & RIZZ DEAL
+========================================================= */
+let walletBalance = 500;
+
+function openWalletOverlay() {
+  liquidOpen("walletOverlay", "walletNavBtn");
 }
 
-/* 2. Continue (Log In / Sign Up) Overlay */
+function closeWalletOverlay() {
+  liquidClose("walletOverlay", "walletNavBtn");
+}
+
+function setWalletAmount(amount, chipBtn) {
+  const input = document.getElementById("walletCustomAmount");
+  if (input) input.value = amount;
+  document.querySelectorAll(".amount-chip").forEach((b) => b.classList.remove("active-chip"));
+  if (chipBtn) chipBtn.classList.add("active-chip");
+}
+
+function addMoneyToWallet(method) {
+  const input = document.getElementById("walletCustomAmount");
+  const amount = parseInt(input ? input.value : 500, 10);
+  if (!amount || amount < 100) {
+    showToast("Please enter at least ₹100 to add to your Wallet.");
+    return;
+  }
+
+  let detail = method;
+  if (method === "UPI ID") {
+    const upi = document.getElementById("walletUpiInput").value.trim();
+    if (!upi) {
+      showToast("Please enter your UPI ID (e.g., name@okicici) first.");
+      return;
+    }
+    detail = `UPI (${upi})`;
+  } else if (method === "Bank Transfer") {
+    detail = document.getElementById("walletBankSelect").value;
+  } else if (method === "UPI App") {
+    detail = document.getElementById("walletAppSelect").value;
+  }
+
+  walletBalance += amount;
+  const balEl = document.getElementById("walletBalanceDisplay");
+  if (balEl) balEl.textContent = `₹${walletBalance.toLocaleString("en-IN")}`;
+  showToast(`✓ Added ₹${amount.toLocaleString("en-IN")} via ${detail}! New Balance: ₹${walletBalance.toLocaleString("en-IN")}`);
+}
+
+function toggleRizzDealOffer() {
+  const box = document.getElementById("rizzDealOfferBox");
+  const arrow = document.getElementById("rizzArrow");
+  if (!box) return;
+  const isHidden = box.classList.toggle("hidden");
+  if (arrow) arrow.textContent = isHidden ? "▾" : "▴";
+}
+
+function activateRizzDeal() {
+  closeWalletOverlay();
+  showToast("🔥 Rizz Deal Activated! Pay with Wallet after 15 days of adding money to get 5% Off.");
+}
+
+/* =========================================================
+   SERVICES HUB OVERLAY & ACTIONS
+========================================================= */
+function openServicesOverlay() {
+  liquidOpen("servicesOverlay", "servicesNavBtn");
+}
+function closeServicesOverlay(callback) {
+  liquidClose("servicesOverlay", "servicesNavBtn", callback);
+}
+
+function triggerServiceAction(action) {
+  if (action === "webapp") {
+    closeServicesOverlay(() => {
+      showToast("NextSeat WebApp (PWA) ready! Click 'Install' in your browser address bar.");
+    });
+  } else if (action === "mobileapp") {
+    closeServicesOverlay(() => {
+      showToast("NextSeat Mobile App (iOS & Android) download link copied!");
+    });
+  } else if (action === "faq") {
+    closeServicesOverlay(() => {
+      const faqEl = document.getElementById("faq");
+      if (faqEl) faqEl.scrollIntoView({ behavior: "smooth" });
+    });
+  } else if (action === "support") {
+    closeServicesOverlay(() => {
+      openSupportOverlay();
+    });
+  } else if (action === "updates") {
+    closeServicesOverlay(() => {
+      showToast("🚀 v2.0 Coming Soon: Live PNR Sync, Lounge Radar & AI Peer Matching!");
+    });
+  }
+}
+
+function toggleImproveBox() {
+  const box = document.getElementById("improveForm");
+  if (box) box.classList.toggle("hidden");
+}
+
+/* Help & Support Overlay */
+function openSupportOverlay() {
+  liquidOpen("supportOverlay", "servicesNavBtn");
+}
+function closeSupportOverlay() {
+  liquidClose("supportOverlay", "servicesNavBtn");
+}
+
+/* Continue (Log In / Sign Up) Overlay */
 function openAuthOverlay() {
   switchAuthTab("login");
   liquidOpen("authModal", "continueNavBtn");
@@ -150,13 +263,68 @@ function switchAuthTab(tab) {
     : "Log In to NextSeat";
 }
 
-/* 3. Subscription Plans Overlay & EMI Calculator (+1% per 3 months) */
+/* Subscription Plans, Voucher Redeem & EMI Calculator */
+let activeVoucherDiscount = 0;
+let activeVoucherLabel = "";
+
 function openSubscriptionOverlay() {
-  calculateEMI();
+  updateSubscriptionPrices();
   liquidOpen("subscriptionOverlay", "subscriptionNavBtn");
 }
 function closeSubscriptionOverlay() {
   liquidClose("subscriptionOverlay", "subscriptionNavBtn");
+}
+
+function applyVoucherCode(e) {
+  e.preventDefault();
+  const input = document.getElementById("voucherCodeInput");
+  const code = input.value.trim().toUpperCase();
+  if (!code) return;
+
+  const VOUCHERS = {
+    NEXT500: { discount: 500, label: "NEXT500 (₹500 Off Applied)" },
+    PARUL1000: { discount: 1000, label: "PARUL1000 (₹1,000 Campus/Founder Discount)" },
+    FIRSTFLY: { discount: 750, label: "FIRSTFLY (₹750 First-Year Flyer Voucher)" }
+  };
+
+  if (VOUCHERS[code]) {
+    activeVoucherDiscount = VOUCHERS[code].discount;
+    activeVoucherLabel = VOUCHERS[code].label;
+  } else {
+    activeVoucherDiscount = 300;
+    activeVoucherLabel = `VOUCHER "${code}" (₹300 Instant Credit Applied)`;
+  }
+
+  document.getElementById("activeVoucherText").textContent = `✓ ${activeVoucherLabel}`;
+  document.getElementById("activeVoucherBanner").classList.remove("hidden");
+  input.value = "";
+  updateSubscriptionPrices();
+  showToast(`Redeemed: ${activeVoucherLabel}`);
+}
+
+function removeVoucherCode() {
+  activeVoucherDiscount = 0;
+  activeVoucherLabel = "";
+  document.getElementById("activeVoucherBanner").classList.add("hidden");
+  updateSubscriptionPrices();
+  showToast("Voucher removed.");
+}
+
+function updateSubscriptionPrices() {
+  const stdFinal = Math.max(0, 5000 - activeVoucherDiscount);
+  const cardFinal = Math.max(0, 4000 - activeVoucherDiscount);
+
+  const stdPriceEl = document.getElementById("stdYearlyPrice");
+  const stdBtnEl = document.getElementById("stdYearlyBtn");
+  const cardPriceEl = document.getElementById("cardYearlyPrice");
+  const cardBtnEl = document.getElementById("cardYearlyBtn");
+
+  if (stdPriceEl) stdPriceEl.innerHTML = `₹${stdFinal.toLocaleString("en-IN")} <span>/ year</span>`;
+  if (stdBtnEl) stdBtnEl.textContent = `Select ₹${stdFinal.toLocaleString("en-IN")} Plan`;
+  if (cardPriceEl) cardPriceEl.innerHTML = `₹${cardFinal.toLocaleString("en-IN")} <span>/ year</span>`;
+  if (cardBtnEl) cardBtnEl.textContent = `Pay ₹${cardFinal.toLocaleString("en-IN")} with Credit Card`;
+
+  calculateEMI();
 }
 
 function calculateEMI() {
@@ -166,25 +334,27 @@ function calculateEMI() {
   if (!tenureEl || !monthlyEl || !breakdownEl) return;
 
   const months = parseInt(tenureEl.value, 10);
-  const interestRate = months / 3; // 3m = 1%, 6m = 2%, 9m = 3%, 12m = 4%
-  const baseAmount = 5000;
+  const interestRate = months / 3;
+  const baseAmount = Math.max(0, 5000 - activeVoucherDiscount);
   const interestAmount = Math.round((baseAmount * interestRate) / 100);
   const totalAmount = baseAmount + interestAmount;
   const monthlyInstallment = Math.round(totalAmount / months);
 
   monthlyEl.innerHTML = `₹${monthlyInstallment.toLocaleString("en-IN")} <span>/ mo</span>`;
-  breakdownEl.textContent = `Base ₹5,000 + ${interestRate}% interest (₹${interestAmount}) = ₹${totalAmount.toLocaleString("en-IN")} total`;
+  breakdownEl.textContent = `Base ₹${baseAmount.toLocaleString("en-IN")} + ${interestRate}% interest (₹${interestAmount}) = ₹${totalAmount.toLocaleString("en-IN")} total`;
 }
 
 function selectSubscription(planName) {
+  const finalAmt = Math.max(0, 5000 - activeVoucherDiscount);
   closeSubscriptionOverlay();
-  showToast(`Activated ${planName}! Proceeding to checkout...`);
+  showToast(`Activated ${planName} at ₹${finalAmt.toLocaleString("en-IN")}/yr!`);
 }
 
 function selectCardSubscription() {
   const bank = document.getElementById("partnerBankSelect").value;
+  const finalAmt = Math.max(0, 4000 - activeVoucherDiscount);
   closeSubscriptionOverlay();
-  showToast(`₹4,000 Yearly Plan selected with ${bank}!`);
+  showToast(`₹${finalAmt.toLocaleString("en-IN")} Yearly Plan selected with ${bank}!`);
 }
 
 function selectEMISubscription() {

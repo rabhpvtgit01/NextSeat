@@ -67,7 +67,7 @@
   </div>
 </div>
 
-<!-- 2. FULL-SCREEN LIQUID OVERLAY: YEARLY SUBSCRIPTION PLANS -->
+<!-- 2. FULL-SCREEN LIQUID OVERLAY: YEARLY SUBSCRIPTION PLANS + VOUCHER REDEEM -->
 <div id="subscriptionOverlay" class="support-liquid-overlay hidden">
   <div class="glass-panel sub-overlay-card">
     <div class="drawer-header">
@@ -78,9 +78,32 @@
       <button class="glass-pill-btn ghost-btn" onclick="closeSubscriptionOverlay()">✕ Close</button>
     </div>
 
-    <p class="muted" style="margin-bottom: 24px;">
+    <p class="muted" style="margin-bottom: 18px;">
       Unlimited flight seat-pairing, priority cabin matching, and zero per-flight ₹299 holds all year long.
     </p>
+
+    <!-- Redeem Code / Use Voucher Pill Bar -->
+    <div class="glass-subpanel voucher-bar">
+      <div class="voucher-bar-top">
+        <div class="voucher-title-group">
+          <span class="pill-icon-badge">🎟️</span>
+          <div>
+            <strong>Have a Promo Code or Airport Voucher?</strong>
+            <p class="small-label">Try <code>NEXT500</code> (₹500 off) or <code>PARUL1000</code> (₹1,000 student/founder off)</p>
+          </div>
+        </div>
+
+        <form id="voucherForm" class="voucher-input-group" onsubmit="applyVoucherCode(event)">
+          <input type="text" id="voucherCodeInput" placeholder="Enter redeem code or voucher..." required />
+          <button type="submit" class="glass-pill-btn primary-btn">Redeem</button>
+        </form>
+      </div>
+
+      <div id="activeVoucherBanner" class="active-voucher-pill hidden">
+        <span id="activeVoucherText">✓ Voucher Applied</span>
+        <button type="button" class="icon-close" onclick="removeVoucherCode()" title="Remove Voucher">✕</button>
+      </div>
+    </div>
 
     <div class="three-col-grid">
       <!-- Plan 1: Rs. 5000 Yearly -->
@@ -88,7 +111,7 @@
         <div>
           <span class="mini-tag">STANDARD YEARLY</span>
           <h3 style="margin-top: 12px;">Annual Pro Pass</h3>
-          <p class="price" style="margin: 10px 0;">₹5,000 <span>/ year</span></p>
+          <p class="price" style="margin: 10px 0;" id="stdYearlyPrice">₹5,000 <span>/ year</span></p>
           <ul class="sub-list">
             <li>✓ Unlimited flight matches for 12 months</li>
             <li>✓ Priority A320 / B737 seat-pair locking</li>
@@ -96,7 +119,7 @@
             <li>✓ Pay via UPI, NetBanking, or Debit Card</li>
           </ul>
         </div>
-        <button class="glass-pill-btn primary-btn full-width" onclick="selectSubscription('Annual Pro Pass (₹5,000/yr)')">
+        <button class="glass-pill-btn primary-btn full-width" id="stdYearlyBtn" onclick="selectSubscription('Annual Pro Pass')">
           Select ₹5,000 Plan
         </button>
       </div>
@@ -106,7 +129,7 @@
         <div>
           <span class="badge-pill">SAVE ₹1,000 • BANK OFFER</span>
           <h3 style="margin-top: 12px;">Partner Credit Card Yearly</h3>
-          <p class="price" style="margin: 10px 0;">₹4,000 <span>/ year</span></p>
+          <p class="price" style="margin: 10px 0;" id="cardYearlyPrice">₹4,000 <span>/ year</span></p>
           <ul class="sub-list">
             <li>✓ Instant ₹1,000 off with partner credit cards</li>
             <li>✓ All Annual Pro Pass benefits included</li>
@@ -123,7 +146,7 @@
             </select>
           </label>
         </div>
-        <button class="glass-pill-btn primary-btn full-width" onclick="selectCardSubscription()">
+        <button class="glass-pill-btn primary-btn full-width" id="cardYearlyBtn" onclick="selectCardSubscription()">
           Pay ₹4,000 with Credit Card
         </button>
       </div>

@@ -1,0 +1,78 @@
+<div id="servicesOverlay" class="support-liquid-overlay hidden">
+  <div class="glass-panel services-overlay-card">
+    <div class="drawer-header">
+      <div>
+        <span class="badge-pill">⚡ NextSeat Ecosystem & Tools</span>
+        <h2 style="margin-top: 10px;">Services & Flyer Resources</h2>
+      </div>
+      <button class="glass-pill-btn ghost-btn" onclick="closeServicesOverlay()">✕ Close</button>
+    </div>
+
+    <p class="muted" style="margin-bottom: 24px;">
+      Install NextSeat across your devices, browse answers, reach our 24/7 Flight Desk, or share feedback to help us improve.
+    </p>
+
+    <!-- 6 Service Option Cards (Balanced 3x2 Grid) -->
+    <div class="services-grid">
+      <!-- 1. Download WebApp -->
+      <div class="glass-subpanel service-item-card" onclick="triggerServiceAction('webapp')">
+        <span class="pill-icon-badge">💻</span>
+        <h4>Download WebApp</h4>
+        <p class="muted">Install the lightweight desktop PWA for instant offline seat-map access.</p>
+        <span class="mini-tag">Install PWA ↗</span>
+      </div>
+
+      <!-- 2. Download App -->
+      <div class="glass-subpanel service-item-card" onclick="triggerServiceAction('mobileapp')">
+        <span class="pill-icon-badge">📱</span>
+        <h4>Download App</h4>
+        <p class="muted">Get NextSeat for iOS & Android with live boarding-gate match alerts.</p>
+        <span class="mini-tag">iOS & Android ↗</span>
+      </div>
+
+      <!-- 3. FAQ -->
+      <div class="glass-subpanel service-item-card" onclick="triggerServiceAction('faq')">
+        <span class="pill-icon-badge">❓</span>
+        <h4>FAQ</h4>
+        <p class="muted">Learn how double opt-in pairing, privacy, and ₹299 UPI refunds work.</p>
+        <span class="mini-tag">View Answers →</span>
+      </div>
+
+      <!-- 4. Help & Support -->
+      <div class="glass-subpanel service-item-card" onclick="triggerServiceAction('support')">
+        <span class="pill-icon-badge">🎧</span>
+        <h4>Help & Support</h4>
+        <p class="muted">Reach our 24/7 live Flight Desk via WhatsApp, email, or priority ticket.</p>
+        <span class="mini-tag">Open Flight Desk →</span>
+      </div>
+
+      <!-- 5. Help Us Improve -->
+      <div class="glass-subpanel service-item-card" onclick="toggleImproveBox()">
+        <span class="pill-icon-badge">💡</span>
+        <h4>Help Us Improve</h4>
+        <p class="muted">Suggest new domestic routes, airline integrations, or UI features.</p>
+        <span class="mini-tag">Share Feedback ▾</span>
+      </div>
+
+      <!-- 6. Some crazy updates are on the way -->
+      <div class="glass-subpanel service-item-card" onclick="triggerServiceAction('updates')">
+        <span class="pill-icon-badge">🚀</span>
+        <h4>Some crazy updates are on the way</h4>
+        <p class="muted">Live PNR auto-sync, airport lounge check-ins, and AI co-founder matching.</p>
+        <span class="mini-tag">Sneak Peek ✨</span>
+      </div>
+    </div>
+
+    <!-- Expandable "Help Us Improve" Feedback Box -->
+    <form id="improveForm" class="glass-subpanel improve-feedback-box hidden">
+      <div class="drawer-header" style="margin-bottom: 10px;">
+        <strong>💡 Help Us Improve NextSeat</strong>
+        <button type="button" class="icon-close" onclick="toggleImproveBox()">✕</button>
+      </div>
+      <div class="two-input-row">
+        <input type="text" placeholder="Feature idea or route (e.g., AMD ↔ BLR)" required />
+        <button type="submit" class="glass-pill-btn primary-btn">Send Suggestion</button>
+      </div>
+    </form>
+  </div>
+</div>

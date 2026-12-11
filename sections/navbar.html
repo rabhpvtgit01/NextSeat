@@ -18,15 +18,18 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#filter">Filter</a></li>
       <li><a href="#offers">Offers</a></li>
-      <li><a href="#faq">FAQ</a></li>
       <li><a href="#about">About</a></li>
+      <li>
+        <button id="walletNavBtn" class="glass-pill-btn ghost-btn" onclick="openWalletOverlay()">
+          <span>Wallet</span>
+        </button>
+      </li>
     </ul>
 
     <div class="nav-actions">
-      <!-- Pill Button for Help & Support -->
-      <button id="supportNavBtn" class="glass-pill-btn ghost-btn" onclick="openSupportOverlay(this)">
-        <span>🎧</span>
-        <span>Help & Support</span>
+      <!-- Services Pill Button -->
+      <button id="servicesNavBtn" class="glass-pill-btn ghost-btn" onclick="openServicesOverlay()">
+        <span>Services</span>
       </button>
 
       <!-- Theme Toggle Pill Button -->
@@ -35,20 +38,20 @@
         <span id="themeLabel">Light Mode</span>
       </button>
 
-      <!-- Subscription (replaces Log In) -->
-      <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay(this)">
+      <!-- Subscription Pill Button -->
+      <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay()">
         <span>👑</span>
         <span>Subscription</span>
       </button>
 
-      <!-- Continue (replaces Sign In) -->
+      <!-- Continue Pill Button -->
       <div id="authButtons" class="auth-group">
-        <button id="continueNavBtn" class="glass-pill-btn primary-btn" onclick="openAuthOverlay(this)">
-          <span>Continue →</span>
+        <button id="continueNavBtn" class="glass-pill-btn primary-btn" onclick="openAuthOverlay()">
+          <span>Continue</span>
         </button>
       </div>
 
-      <!-- Profile Avatar Chip (shown after Log In / Sign Up) -->
+      <!-- Profile Avatar Chip -->
       <div id="profileTrigger" class="profile-chip hidden" onclick="toggleProfileDrawer()">
         <img id="navAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" />
         <span id="navUserName">Flyer</span>

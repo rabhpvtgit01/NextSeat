@@ -1,0 +1,80 @@
+/* =========================================================
+   DEEP FULL-SCREEN AMBIENT CURSOR GLOW EFFECT
+========================================================= */
+.cursor-glow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Outer Wide Ambient Halo */
+.cursor-glow-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform, opacity;
+  filter: blur(36px);
+}
+
+/* Inner Focused Core Glow */
+.cursor-glow-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, width 0.25s ease, height 0.25s ease;
+  will-change: transform, opacity;
+  filter: blur(18px);
+}
+
+/* Dark Mode: Deep Luminous Platinum/White Spotlight */
+:root[data-theme="dark"] .cursor-glow-orb {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(220, 230, 255, 0.14) 35%,
+    rgba(255, 255, 255, 0.04) 60%,
+    rgba(255, 255, 255, 0) 75%
+  );
+}
+
+:root[data-theme="dark"] .cursor-glow-core {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0) 75%
+  );
+}
+
+/* Light Mode: Deep Obsidian/Slate Liquid Shadow Glow */
+:root[data-theme="light"] .cursor-glow-orb {
+  background: radial-gradient(
+    circle,
+    rgba(10, 10, 15, 0.22) 0%,
+    rgba(10, 10, 15, 0.11) 35%,
+    rgba(10, 10, 15, 0.03) 60%,
+    rgba(10, 10, 15, 0) 75%
+  );
+}
+
+:root[data-theme="light"] .cursor-glow-core {
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.26) 0%,
+    rgba(0, 0, 0, 0.09) 48%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}

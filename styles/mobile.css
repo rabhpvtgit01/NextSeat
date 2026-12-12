@@ -1,5 +1,5 @@
 /* =========================================================
-   MOBILE 120HZ GPU-ACCELERATED SCROLL & RESPONSIVE LAYOUT
+   MOBILE 120HZ GPU-ACCELERATED SCROLL & BOTTOM DOCK NAVBAR
 ========================================================= */
 
 /* 1. Native 120Hz Touch Scrolling */
@@ -36,8 +36,14 @@ body {
   pointer-events: none !important;
 }
 
+/* Hide mobile-only bottom dock on desktop/laptop */
+.mobile-bottom-dock,
+.mobile-more-sheet {
+  display: none;
+}
+
 /* 4. Tablet & Small Laptop Adjustments */
-@media (max-width: 1180px) {
+@media (max-width: 1180px) and (min-width: 769px) {
   .glass-nav-split {
     flex-direction: column;
     align-items: stretch;
@@ -69,9 +75,9 @@ body {
   }
 }
 
-/* 5. Phone 120Hz GPU Optimization & Aspect Ratio Adaptation */
+/* 5. Phone 120Hz Layout + Fixed Top Brand + Smart Bottom Dock */
 @media (max-width: 768px) {
-  /* Freeze heavy full-screen blurred orbs on mobile to eliminate GPU lag */
+  /* Freeze heavy full-screen blurred orbs on mobile to keep 120Hz scrolling */
   .liquid-bg .orb {
     animation: none !important;
     filter: blur(45px) !important;
@@ -79,15 +85,14 @@ body {
     will-change: auto !important;
   }
 
-  /* Keep lightweight frosted blur ONLY on the fixed top navbar */
+  /* Lightweight frosted blur on top brand pill and bottom dock */
   .brand-pill-container,
-  .nav-right-pill-container {
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    transform: translateZ(0);
+  .mobile-bottom-dock {
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   }
 
-  /* Use crisp, high-speed translucent surfaces on scrolling cards (prevents 30Hz blur overdraw) */
+  /* High-speed translucent cards so scrolling never drops frames */
   :root[data-theme="dark"] .glass-panel,
   :root[data-theme="dark"] .glass-subpanel,
   :root[data-theme="dark"] .filter-bar,
@@ -110,18 +115,32 @@ body {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
   }
 
-  /* Compact Floating Header Pills for Phone Screens */
+  /* TOP HEADER: Keep ONLY the NextSeat Brand Pill fixed at top */
   .glass-nav-wrapper {
-    top: 10px;
-    padding: 0 10px;
-    z-index: 150;
+    position: fixed !important;
+    top: 12px !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 0 12px !important;
+    z-index: 150 !important;
+    pointer-events: none !important;
+  }
+
+  .glass-nav-split {
+    justify-content: center !important;
   }
 
   .brand-pill-container {
     width: 100%;
     justify-content: center;
-    padding: 8px 14px 8px 10px;
-    gap: 10px;
+    padding: 9px 16px 9px 10px;
+    gap: 11px;
+    pointer-events: auto !important;
+  }
+
+  /* Hide desktop right-hand top nav pill on phone (moved to bottom dock) */
+  .nav-right-pill-container {
+    display: none !important;
   }
 
   .logo-badge-xl {
@@ -134,43 +153,167 @@ body {
   }
 
   .brand-pill-container .nav-brand-name {
-    font-size: 1.35rem;
+    font-size: 1.38rem;
   }
 
   .brand-pill-container .nav-brand-sub {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
 
-  /* Smooth horizontal swipe for top navigation pills */
-  .nav-right-pill-container {
-    width: 100%;
-    padding: 7px 10px;
+  /* BOTTOM FLOATING PILL NAVBAR (Home, Filter, Theme, More, Continue) */
+  .mobile-bottom-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 180;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 7px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    will-change: transform, opacity;
+  }
+
+  :root[data-theme="dark"] .mobile-bottom-dock {
+    background: rgba(20, 20, 24, 0.86);
+  }
+
+  :root[data-theme="light"] .mobile-bottom-dock {
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Auto-hide state when scrolling down the page */
+  .mobile-bottom-dock.dock-hidden {
+    transform: translate3d(0, calc(100% + 28px), 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dock-pill-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .dock-pill-btn:active {
+    transform: scale(0.95);
+  }
+
+  .dock-pill-btn.dock-ghost {
+    background: rgba(140, 140, 155, 0.14);
+    border-color: var(--glass-border);
+  }
+
+  .dock-pill-btn.dock-primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 800;
+    padding: 0 12px;
+  }
+
+  /* "MORE" POPUP PILL DRAWER ABOVE BOTTOM DOCK */
+  .mobile-more-sheet {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    z-index: 185;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 26px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    animation: dockSheetPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme="dark"] .mobile-more-sheet {
+    background: rgba(24, 24, 28, 0.96);
+  }
+
+  :root[data-theme="light"] .mobile-more-sheet {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  .mobile-more-sheet.hidden {
+    display: none !important;
+  }
+
+  .mobile-more-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-more-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .more-option-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
-  }
-
-  .nav-right-pill-container .nav-links a,
-  .nav-right-pill-container .glass-pill-btn {
-    padding: 8px 13px;
-    font-size: 0.8rem;
-    min-height: 36px;
+    padding: 11px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(140, 140, 155, 0.14);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
     touch-action: manipulation;
   }
 
-  /* Main Page Container with generous bottom clearance */
+  @keyframes dockSheetPop {
+    0% {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Main Container: Starts cleanly below the single fixed top brand pill */
   .desktop-container {
-    padding: 152px 14px 110px !important;
+    padding: 96px 14px 115px !important;
     overflow: visible !important;
   }
 
   .footer {
-    padding-bottom: 48px;
+    padding-bottom: 72px;
   }
 
   .section {
-    margin-top: 32px;
+    margin-top: 30px;
     content-visibility: auto;
     contain-intrinsic-size: 420px;
   }
@@ -256,7 +399,6 @@ body {
     padding: 20px 16px;
   }
 
-  /* Touch-friendly seat buttons */
   .seat-btn {
     min-height: 42px;
     touch-action: manipulation;
@@ -285,7 +427,7 @@ body {
   .wallet-overlay-card,
   .services-overlay-card {
     padding: 20px 16px;
-    max-height: 88dvh;
+    max-height: 86dvh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -326,9 +468,9 @@ body {
   .profile-drawer {
     left: 12px;
     right: 12px;
-    top: 135px;
+    top: 84px;
     width: auto;
-    max-height: 80dvh;
+    max-height: 78dvh;
     overflow-y: auto;
     z-index: 260;
   }
@@ -358,23 +500,14 @@ body {
   .toast {
     left: 14px;
     right: 14px;
-    bottom: 16px;
+    bottom: 72px;
     text-align: center;
     font-size: 0.84rem;
     z-index: 300;
   }
 }
 
-
-
-
-
-
-
-
-/* =========================================================
-   HIDE AIRPLANE FLIGHT-PATH HUD ON MOBILE SCREENS
-========================================================= */
+/* Hide airplane flight-path HUD on mobile screens */
 @media (max-width: 900px) {
   #flightScrollHud,
   .flight-scroll-hud {
@@ -382,3 +515,18 @@ body {
     visibility: hidden !important;
   }
 }
+
+
+
+
+
+
+/* =========================================================
+   ENSURE CURSOR GLOW STAYS ACTIVE ON LAPTOPS (> 768PX)
+========================================================= */
+@media (min-width: 769px) {
+  #cursorGlowLayer.cursor-glow-layer {
+    display: block !important;
+  }
+}
+

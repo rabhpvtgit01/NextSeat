@@ -1,66 +1,74 @@
 <header class="glass-nav-wrapper">
-  <nav class="glass-nav-split">
-    <!-- Separate Left Pill: NextSeat Icon + Brand Name + Tagline -->
-    <a href="#home" class="brand brand-pill-container">
-      <span class="pill-icon-badge logo-badge-xl">
-        <svg width="46" height="36" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 3v10h8l3 4" />
-          <path d="M5 8h7" />
-          <path d="M16 3l4 3-4 3" />
+  <div class="glass-nav-split">
+    <!-- Left Pill: NextSeat Logo & Brand (Stays fixed at top on both Desktop & Mobile) -->
+    <a href="#home" class="glass-panel brand-pill-container">
+      <div class="pill-icon-badge logo-badge-xl">
+        <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 8V38C13 40.7614 15.2386 43 18 43H38" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 19H35" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M31 13L37 19L31 25" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M47 16L54 23L47 30" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="32" r="3" fill="currentColor"/>
         </svg>
-      </span>
-      <div class="nav-brand-stack">
+      </div>
+      <div class="nav-brand-text">
         <span class="nav-brand-name">NextSeat</span>
         <span class="nav-brand-sub">Same flight. Right seat.</span>
       </div>
     </a>
 
-    <!-- Separate Right Pill: All Navigation & Action Buttons -->
-    <div class="nav-right-pill-container">
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#filter">Filter</a></li>
-        <li><a href="#offers">Offers</a></li>
-        <li><a href="#about">About</a></li>
-        <li>
-          <button id="walletNavBtn" class="glass-pill-btn ghost-btn" onclick="openWalletOverlay()">
-            <span>Wallet</span>
-          </button>
-        </li>
-      </ul>
-
+    <!-- Right Pill (Desktop/Laptop Only): Navigation Links & Action Controls -->
+    <div class="glass-panel nav-right-pill-container">
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#filter">Filter</a>
+        <a href="#offers">Offers</a>
+        <a href="#about">About</a>
+        <button class="glass-pill-btn ghost-btn nav-action-btn" onclick="openWalletOverlay(event)">Wallet</button>
+        <button class="glass-pill-btn ghost-btn nav-action-btn" onclick="openServicesOverlay(event)">Services</button>
+      </nav>
       <div class="nav-actions">
-        <!-- Services Pill Button -->
-        <button id="servicesNavBtn" class="glass-pill-btn ghost-btn" onclick="openServicesOverlay()">
-          <span>Services</span>
+        <button id="themeToggle" class="glass-pill-btn ghost-btn" title="Switch Light / Dark Theme">
+          ☀️ Light Mode
         </button>
-
-        <!-- Theme Toggle Pill Button -->
-        <button id="themeToggle" class="glass-pill-btn theme-btn" title="Switch Light/Dark Theme">
-          <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Light Mode</span>
+        <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay(event)">
+          👑 Subscription
         </button>
-
-        <!-- Subscription Pill Button -->
-        <button id="subscriptionNavBtn" class="glass-pill-btn ghost-btn" onclick="openSubscriptionOverlay()">
-          <span>👑</span>
-          <span>Subscription</span>
+        <button id="authNavBtn" class="glass-pill-btn primary-btn" onclick="handleAuthButton(event)">
+          Continue
         </button>
-
-        <!-- Continue Pill Button -->
-        <div id="authButtons" class="auth-group">
-          <button id="continueNavBtn" class="glass-pill-btn primary-btn" onclick="openAuthOverlay()">
-            <span>Continue</span>
-          </button>
-        </div>
-
-        <!-- Profile Avatar Chip -->
-        <div id="profileTrigger" class="profile-chip hidden" onclick="toggleProfileDrawer()">
-          <img id="navAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" />
-          <span id="navUserName">Flyer</span>
-          <span>▾</span>
-        </div>
       </div>
     </div>
-  </nav>
+  </div>
 </header>
+
+<!-- Mobile Bottom Floating Pill Dock (Auto-hides on scroll down, unhides on scroll up) -->
+<nav id="mobileBottomDock" class="mobile-bottom-dock" aria-label="Mobile Navigation">
+  <a href="#home" class="dock-pill-btn" onclick="closeMobileMoreMenu()">Home</a>
+  <a href="#filter" class="dock-pill-btn" onclick="closeMobileMoreMenu()">Filter</a>
+  <button type="button" id="mobileThemeBtn" class="dock-pill-btn dock-ghost" onclick="triggerMobileThemeToggle()">
+    ☀️ Theme
+  </button>
+  <button type="button" id="mobileMoreBtn" class="dock-pill-btn dock-ghost" onclick="toggleMobileMoreMenu()">
+    More ▴
+  </button>
+  <button type="button" id="mobileAuthBtn" class="dock-pill-btn dock-primary" onclick="closeMobileMoreMenu(); handleAuthButton(event);">
+    Continue
+  </button>
+</nav>
+
+<!-- Mobile "More" Liquid Glass Drawer (All remaining options) -->
+<div id="mobileMoreSheet" class="mobile-more-sheet hidden">
+  <div class="mobile-more-header">
+    <span class="mini-tag">More Options</span>
+    <button type="button" class="glass-pill-btn ghost-btn" style="padding: 5px 12px; font-size: 0.76rem;" onclick="closeMobileMoreMenu()">✕ Close</button>
+  </div>
+  <div class="mobile-more-grid">
+    <a href="#offers" class="more-option-pill" onclick="closeMobileMoreMenu()">🎟️ Offers</a>
+    <a href="#about" class="more-option-pill" onclick="closeMobileMoreMenu()">ℹ️ About</a>
+    <button type="button" class="more-option-pill" onclick="closeMobileMoreMenu(); openWalletOverlay(event);">💳 Wallet</button>
+    <button type="button" class="more-option-pill" onclick="closeMobileMoreMenu(); openServicesOverlay(event);">🛫 Services</button>
+    <button type="button" id="mobileSubMoreBtn" class="more-option-pill" onclick="closeMobileMoreMenu(); openSubscriptionOverlay(event);">👑 Subscription</button>
+    <button type="button" class="more-option-pill" onclick="closeMobileMoreMenu(); openSupportOverlay(event);">🛟 Support</button>
+  </div>
+</div>

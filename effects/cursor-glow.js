@@ -1,11 +1,95 @@
 function initCursorGlow() {
-  // Skip cursor glow loop completely on mobile/touch screens for 120Hz scrolling
-  if (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
-    return;
-  }
+  if (window.innerWidth <= 768) return;
 
+  // Remove any duplicate instance first
   const existing = document.getElementById("cursorGlowLayer");
   if (existing) existing.remove();
+
+  let glowStyle = document.getElementById("cursorGlowDynamicStyles");
+  if (!glowStyle) {
+    glowStyle = document.createElement("style");
+    glowStyle.id = "cursorGlowDynamicStyles";
+    document.head.appendChild(glowStyle);
+  }
+
+  glowStyle.textContent = `
+    #cursorGlowLayer {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 9998 !important;
+      overflow: hidden !important;
+      display: block !important;
+      mix-blend-mode: screen;
+    }
+
+    :root[data-theme="light"] #cursorGlowLayer {
+      mix-blend-mode: multiply;
+    }
+
+    #cursorGlowLayer .cursor-glow-orb {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 640px !important;
+      height: 640px !important;
+      border-radius: 50% !important;
+      pointer-events: none !important;
+      opacity: 0;
+      transition: opacity 0.3s ease !important;
+      will-change: transform, opacity !important;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(160, 200, 255, 0.08) 38%,
+        rgba(255, 255, 255, 0) 70%
+      ) !important;
+    }
+
+    #cursorGlowLayer .cursor-glow-core {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 240px !important;
+      height: 240px !important;
+      border-radius: 50% !important;
+      pointer-events: none !important;
+      opacity: 0;
+      transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease !important;
+      will-change: transform, opacity !important;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0) 70%
+      ) !important;
+    }
+
+    :root[data-theme="light"] #cursorGlowLayer .cursor-glow-orb {
+      background: radial-gradient(
+        circle,
+        rgba(15, 23, 42, 0.09) 0%,
+        rgba(59, 130, 246, 0.06) 38%,
+        rgba(15, 23, 42, 0) 70%
+      ) !important;
+    }
+
+    :root[data-theme="light"] #cursorGlowLayer .cursor-glow-core {
+      background: radial-gradient(
+        circle,
+        rgba(15, 23, 42, 0.14) 0%,
+        rgba(15, 23, 42, 0) 70%
+      ) !important;
+    }
+
+    @media (max-width: 768px) {
+      #cursorGlowLayer {
+        display: none !important;
+      }
+    }
+  `;
 
   const layer = document.createElement("div");
   layer.id = "cursorGlowLayer";
@@ -31,20 +115,21 @@ function initCursorGlow() {
   let fadeTimer = null;
 
   function animateGlow() {
-    if (isVisible) {
-      orbX += (targetX - orbX) * 0.11;
-      orbY += (targetY - orbY) * 0.11;
-      orb.style.transform = `translate3d(${orbX - 340}px, ${orbY - 340}px, 0)`;
+    if (isVisible && window.innerWidth > 768) {
+      orbX += (targetX - orbX) * 0.12;
+      orbY += (targetY - orbY) * 0.12;
+      orb.style.transform = `translate3d(${orbX - 320}px, ${orbY - 320}px, 0)`;
 
-      coreX += (targetX - coreX) * 0.22;
-      coreY += (targetY - coreY) * 0.22;
-      core.style.transform = `translate3d(${coreX - 130}px, ${coreY - 130}px, 0)`;
+      coreX += (targetX - coreX) * 0.24;
+      coreY += (targetY - coreY) * 0.24;
+      core.style.transform = `translate3d(${coreX - 120}px, ${coreY - 120}px, 0)`;
     }
     requestAnimationFrame(animateGlow);
   }
   requestAnimationFrame(animateGlow);
 
   window.addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 768) return;
     targetX = e.clientX;
     targetY = e.clientY;
 
@@ -56,17 +141,18 @@ function initCursorGlow() {
 
     clearTimeout(fadeTimer);
     fadeTimer = setTimeout(() => {
-      orb.style.opacity = "0.65";
-      core.style.opacity = "0.5";
+      orb.style.opacity = "0.7";
+      core.style.opacity = "0.55";
     }, 1500);
   }, { passive: true });
 
   window.addEventListener("mousedown", () => {
-    core.style.width = "340px";
-    core.style.height = "340px";
+    if (window.innerWidth <= 768) return;
+    core.style.width = "320px";
+    core.style.height = "320px";
     setTimeout(() => {
-      core.style.width = "260px";
-      core.style.height = "260px";
+      core.style.width = "240px";
+      core.style.height = "240px";
     }, 220);
   }, { passive: true });
 
@@ -75,4 +161,11 @@ function initCursorGlow() {
     orb.style.opacity = "0";
     core.style.opacity = "0";
   });
+}
+
+// Auto-start as soon as the DOM is ready so script load order never skips it
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCursorGlow);
+} else {
+  initCursorGlow();
 }

@@ -1035,3 +1035,99 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .seat-sidebar {
   top: 125px;
 }
+
+
+
+
+
+
+/* =========================================================
+   DESKTOP NAVBAR PROPORTION & CONTRAST LOCK (> 768PX)
+========================================================= */
+@media (min-width: 769px) {
+  .mobile-bottom-dock,
+  .mobile-more-sheet {
+    display: none !important;
+  }
+
+  .glass-nav-wrapper {
+    position: fixed;
+    top: 18px;
+    left: 0;
+    right: 0;
+    padding: 0 24px;
+    z-index: 150;
+  }
+
+  .glass-nav-split {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand-pill-container {
+    flex-shrink: 0;
+    padding: 8px 18px 8px 10px;
+    gap: 12px;
+  }
+
+  .brand-pill-container .nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-pill-container .nav-brand-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .brand-pill-container .nav-brand-sub {
+    font-size: 0.74rem;
+    opacity: 0.75;
+  }
+
+  /* Guarantee white badge with crisp dark NextSeat emblem in both themes */
+  .logo-badge-xl {
+    background: #ffffff !important;
+    color: #09090b !important;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .logo-badge-xl svg {
+    width: 30px !important;
+    height: 24px !important;
+    display: block !important;
+  }
+
+  /* Fit all right-hand navigation links & action buttons cleanly inside screen */
+  .nav-right-pill-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    max-width: calc(100vw - 310px);
+    flex-wrap: nowrap;
+  }
+
+  .nav-right-pill-container .nav-links,
+  .nav-right-pill-container .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-right-pill-container .nav-links a,
+  .nav-right-pill-container .glass-pill-btn {
+    padding: 8px 13px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+}

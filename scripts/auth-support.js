@@ -414,3 +414,125 @@ function toggleConnectDevsOptions() {
     optionsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
+
+
+
+
+
+
+
+/* =========================================================
+   MOBILE BOTTOM DOCK: AUTO-HIDE ON SCROLL DOWN & MORE MENU
+========================================================= */
+function toggleMobileMoreMenu() {
+  const sheet = document.getElementById("mobileMoreSheet");
+  const btn = document.getElementById("mobileMoreBtn");
+  if (!sheet) return;
+  const isHidden = sheet.classList.toggle("hidden");
+  if (btn) btn.textContent = isHidden ? "More ▴" : "More ▾";
+}
+
+function closeMobileMoreMenu() {
+  const sheet = document.getElementById("mobileMoreSheet");
+  const btn = document.getElementById("mobileMoreBtn");
+  if (sheet && !sheet.classList.contains("hidden")) {
+    sheet.classList.add("hidden");
+  }
+  if (btn) btn.textContent = "More ▴";
+}
+
+function triggerMobileThemeToggle() {
+  const desktopThemeBtn = document.getElementById("themeToggle");
+  if (desktopThemeBtn) {
+    desktopThemeBtn.click();
+  }
+  syncMobileDockLabels();
+}
+
+function syncMobileDockLabels() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+  if (mobileThemeBtn) {
+    mobileThemeBtn.textContent = isLight ? "🌙 Theme" : "☀️ Theme";
+  }
+
+  const desktopAuthBtn = document.getElementById("authNavBtn");
+  const mobileAuthBtn = document.getElementById("mobileAuthBtn");
+  if (desktopAuthBtn && mobileAuthBtn) {
+    mobileAuthBtn.textContent = desktopAuthBtn.textContent.trim();
+  }
+}
+
+(function setupMobileBottomDockScroll() {
+  let lastMobileScrollY = window.scrollY;
+  let dockTicking = false;
+
+  function handleMobileDockScroll() {
+    dockTicking = false;
+    const dock = document.getElementById("mobileBottomDock");
+    if (!dock || window.innerWidth > 768) return;
+
+    const currentY = window.scrollY || document.documentElement.scrollTop;
+    const delta = currentY - lastMobileScrollY;
+
+    // Always show near very top or when scrolling up (pulling page down)
+    if (currentY <= 40 || delta < -6) {
+      dock.classList.remove("dock-hidden");
+    } else if (delta > 8 && currentY > 90) {
+      // Hide smoothly when scrolling down the page and close More drawer if open
+      dock.classList.add("dock-hidden");
+      closeMobileMoreMenu();
+    }
+
+    lastMobileScrollY = currentY;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!dockTicking) {
+      dockTicking = true;
+      requestAnimationFrame(handleMobileDockScroll);
+    }
+  }, { passive: true });
+
+  // Keep mobile Continue/Profile & Theme labels synced with user state
+  setInterval(syncMobileDockLabels, 600);
+})();
+
+
+
+
+/* =========================================================
+   UNIVERSAL CONTINUE / AUTH / PROFILE CLICK HANDLER
+========================================================= */
+function openAuthOrProfile(e) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+  // 1. Call existing auth handler if defined
+  if (typeof handleAuthButton === "function") {
+    try {
+      handleAuthButton(e);
+      return;
+    } catch (err) {
+      console.warn("handleAuthButton fallback triggered:", err);
+    }
+  }
+
+  // 2. Otherwise locate and unhide whichever auth modal or profile drawer exists in DOM
+  const authOverlay =
+    document.getElementById("authOverlay") ||
+    document.getElementById("authModal") ||
+    document.getElementById("loginOverlay") ||
+    document.querySelector("#slot-auth-profile .support-liquid-overlay");
+
+  const profileDrawer = document.getElementById("profileDrawer");
+
+  if (profileDrawer && localStorage.getItem("nextseat_user")) {
+    profileDrawer.classList.toggle("hidden");
+    return;
+  }
+
+  if (authOverlay) {
+    authOverlay.classList.remove("hidden");
+    authOverlay.style.display = "flex";
+  }
+}

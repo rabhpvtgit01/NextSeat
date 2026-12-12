@@ -10,92 +10,103 @@ function initAirplaneScroll() {
     return;
   }
 
-  if (existingHud) return;
+  if (existingHud) existingHud.remove();
 
-  // Inject dedicated HUD styles so the flight track & airplane always render on laptop/desktop
-  if (!document.getElementById("flightScrollHudStyles")) {
-    const style = document.createElement("style");
+  // High-specificity styles with !important so no older CSS rule can hide the track or plane
+  let style = document.getElementById("flightScrollHudStyles");
+  if (!style) {
+    style = document.createElement("style");
     style.id = "flightScrollHudStyles";
-    style.textContent = `
-      .flight-scroll-hud {
-        position: fixed;
-        right: 22px;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 120;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        pointer-events: none;
-        user-select: none;
-      }
-
-      .flight-scroll-hud .hud-airport,
-      .flight-scroll-hud .hud-percent {
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--text-primary, #ffffff);
-        background: var(--glass-bg, rgba(24, 24, 27, 0.75));
-        border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
-        padding: 4px 8px;
-        border-radius: 999px;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-
-      .flight-scroll-hud .hud-track {
-        position: relative;
-        width: 4px;
-        height: 220px;
-        border-radius: 999px;
-        background: rgba(150, 150, 160, 0.25);
-        overflow: visible;
-      }
-
-      .flight-scroll-hud .hud-track-fill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 0%;
-        border-radius: 999px;
-        background: var(--accent, #ffffff);
-        box-shadow: 0 0 10px var(--accent, rgba(255, 255, 255, 0.6));
-      }
-
-      .flight-scroll-hud .hud-plane {
-        position: absolute;
-        left: 50%;
-        top: 0%;
-        width: 28px;
-        height: 28px;
-        border-radius: 999px;
-        background: var(--accent, #ffffff);
-        color: var(--accent-contrast, #09090b);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-        transform: translate3d(-50%, -50%, 0) rotate(180deg);
-        transition: transform 0.18s ease-out;
-        will-change: top, transform;
-      }
-
-      .flight-scroll-hud .hud-plane svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      @media (max-width: 900px) {
-        .flight-scroll-hud {
-          display: none !important;
-        }
-      }
-    `;
     document.head.appendChild(style);
   }
+
+  style.textContent = `
+    #flightScrollHud.flight-scroll-hud {
+      position: fixed !important;
+      right: 22px !important;
+      top: 54% !important;
+      transform: translateY(-50%) !important;
+      z-index: 140 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 10px !important;
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+
+    #flightScrollHud .hud-airport,
+    #flightScrollHud .hud-percent {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 0.72rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em !important;
+      color: var(--text-primary, #ffffff) !important;
+      background: var(--glass-bg, rgba(24, 24, 27, 0.85)) !important;
+      border: 1px solid var(--glass-border, rgba(140, 140, 150, 0.35)) !important;
+      padding: 4px 9px !important;
+      border-radius: 999px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+    }
+
+    #flightScrollHud .hud-track {
+      position: relative !important;
+      display: block !important;
+      width: 4px !important;
+      height: 220px !important;
+      min-height: 220px !important;
+      border-radius: 999px !important;
+      background: rgba(130, 130, 145, 0.32) !important;
+      overflow: visible !important;
+    }
+
+    #flightScrollHud .hud-track-fill {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 0%;
+      border-radius: 999px !important;
+      background: var(--text-primary, #111111) !important;
+    }
+
+    #flightScrollHud .hud-plane {
+      position: absolute !important;
+      left: 50% !important;
+      top: 0%;
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 999px !important;
+      background: var(--text-primary, #111111) !important;
+      color: var(--bg-base, #ffffff) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      transform: translate3d(-50%, -50%, 0) rotate(180deg);
+      transition: transform 0.18s ease-out !important;
+      will-change: top, transform !important;
+      z-index: 2 !important;
+    }
+
+    #flightScrollHud .hud-plane svg {
+      display: block !important;
+      width: 16px !important;
+      height: 16px !important;
+      fill: currentColor !important;
+    }
+
+    @media (max-width: 900px) {
+      #flightScrollHud.flight-scroll-hud {
+        display: none !important;
+      }
+    }
+  `;
 
   const hud = document.createElement("div");
   hud.id = "flightScrollHud";

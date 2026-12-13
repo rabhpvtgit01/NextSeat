@@ -842,3 +842,1010 @@ function slideBoardingTrack(direction) {
     behavior: "smooth"
   });
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   EXTENDED SIGN-UP VALIDATION & TAB SWITCHER
+========================================================= */
+function switchAuthTab(tab) {
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+  const tabLoginBtn = document.getElementById("tabLoginBtn");
+  const tabSignupBtn = document.getElementById("tabSignupBtn");
+
+  if (!loginForm || !signupForm) return;
+
+  if (tab === "login") {
+    loginForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+    if (tabLoginBtn) tabLoginBtn.classList.add("active");
+    if (tabSignupBtn) tabSignupBtn.classList.remove("active");
+  } else {
+    signupForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    if (tabSignupBtn) tabSignupBtn.classList.add("active");
+    if (tabLoginBtn) tabLoginBtn.classList.remove("active");
+  }
+}
+
+function closeAuthOverlay() {
+  const authOverlay = document.getElementById("authOverlay");
+  if (authOverlay) {
+    authOverlay.classList.add("hidden");
+    authOverlay.style.display = "none";
+  }
+}
+
+function updateNavUserState(userObj) {
+  const desktopBtn = document.getElementById("authNavBtn");
+  const mobileBtn = document.getElementById("mobileAuthBtn");
+  const nameEl = document.getElementById("profileUserName");
+  const metaEl = document.getElementById("profileUserMeta");
+
+  if (userObj && userObj.name) {
+    const firstName = userObj.name.trim().split(" ")[0];
+    if (desktopBtn) desktopBtn.textContent = `✈️ ${firstName}`;
+    if (mobileBtn) mobileBtn.textContent = `✈️ ${firstName}`;
+    if (nameEl) nameEl.textContent = userObj.name;
+    if (metaEl) {
+      metaEl.textContent = `${userObj.field || "Verified Flyer"} • ${userObj.vibe || "Ready to Connect"} • ${userObj.gender || ""}`;
+    }
+  } else {
+    if (desktopBtn) desktopBtn.textContent = "Continue";
+    if (mobileBtn) mobileBtn.textContent = "Continue";
+  }
+}
+
+function submitNextSeatSignup(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const gender = document.getElementById("signupGender").value;
+  const phone = document.getElementById("signupPhone").value.trim();
+  const field = document.getElementById("signupField").value;
+  const vibe = document.getElementById("signupVibe").value;
+  const password = document.getElementById("signupPassword").value;
+  const confirmPassword = document.getElementById("signupConfirmPassword").value;
+  const termsChecked = document.getElementById("signupTermsCheckbox").checked;
+
+  if (password !== confirmPassword) {
+    if (typeof showToast === "function") {
+      showToast("⚠️ Password and Confirm Password do not match.");
+    } else {
+      alert("Password and Confirm Password do not match.");
+    }
+    return;
+  }
+
+  if (!termsChecked) {
+    if (typeof showToast === "function") {
+      showToast("⚠️ Please accept the Terms & Flyer Safety Policy.");
+    }
+    return;
+  }
+
+  const userProfile = { name, email, gender, phone, field, vibe };
+  localStorage.setItem("nextseat_user", JSON.stringify(userProfile));
+  updateNavUserState(userProfile);
+  closeAuthOverlay();
+
+  if (typeof showToast === "function") {
+    showToast(`Welcome aboard, ${name}! Verified Flyer Pass created.`);
+  }
+}
+
+function submitNextSeatLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim();
+  const saved = JSON.parse(localStorage.getItem("nextseat_user") || "null");
+  const userProfile = saved && saved.email === email
+    ? saved
+    : { name: email.split("@")[0], email, field: "Verified Flyer", vibe: "Casual Chat" };
+
+  localStorage.setItem("nextseat_user", JSON.stringify(userProfile));
+  updateNavUserState(userProfile);
+  closeAuthOverlay();
+
+  if (typeof showToast === "function") {
+    showToast(`Signed in as ${userProfile.name}`);
+  }
+}
+
+function logoutNextSeatUser() {
+  localStorage.removeItem("nextseat_user");
+  updateNavUserState(null);
+  const drawer = document.getElementById("profileDrawer");
+  if (drawer) drawer.classList.add("hidden");
+  if (typeof showToast === "function") {
+    showToast("Signed out of NextSeat.");
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   RADIAL LIQUID-WAVE PAGE TRANSITION FOR TERMS & CONDITIONS
+========================================================= */
+function openTermsWithLiquidWave(e, targetUrl) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+  if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+  if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
+    x = e.clientX;
+    y = e.clientY;
+  } else if (e && e.currentTarget) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x = rect.left + rect.width / 2;
+    y = rect.top + rect.height / 2;
+  }
+
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  const wave = document.createElement("div");
+  wave.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    background: ${
+      isLight
+        ? "radial-gradient(circle at center, rgba(240,248,255,0.98), rgba(224,242,254,0.96))"
+        : "radial-gradient(circle at center, rgba(14,24,42,0.98), rgba(6,11,20,0.98))"
+    };
+    clip-path: circle(0px at ${x}px ${y}px);
+  `;
+  document.body.appendChild(wave);
+
+  if (typeof wave.animate === "function") {
+    const expand = wave.animate(
+      [
+        { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.85 },
+        { clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`, opacity: 1 }
+      ],
+      {
+        duration: 400,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }
+    );
+    expand.onfinish = () => {
+      window.location.href = targetUrl;
+    };
+  } else {
+    window.location.href = targetUrl;
+  }
+}
+
+// Automatically reopen Sign-Up modal when returning via "← Back to Sign Up"
+window.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("openSignup") === "1") {
+    setTimeout(() => {
+      if (typeof openAuthOrProfile === "function") {
+        openAuthOrProfile();
+        if (typeof switchAuthTab === "function") switchAuthTab("signup");
+      }
+      // Clean URL parameter without reloading
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }, 180);
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   UNIVERSAL RADIAL LIQUID CLOSING ANIMATION FOR ALL OVERLAYS
+   (Continue, Subscription, Wallet, Services, Support, Profile)
+========================================================= */
+(function setupUniversalLiquidClosing() {
+  // Store the opening button coordinates on each overlay so it collapses back to its origin
+  const originalOpen = window.animateOverlayLikeSubscription;
+  window.animateOverlayLikeSubscription = function (overlayEl, e) {
+    if (!overlayEl) return;
+
+    let x = window.innerWidth / 2;
+    let y = 44;
+    if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
+      x = e.clientX;
+      y = e.clientY;
+    } else if (e && e.target) {
+      const btn = e.target.closest("button, a") || e.target;
+      const rect = btn.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+
+    overlayEl.dataset.originX = String(Math.round(x));
+    overlayEl.dataset.originY = String(Math.round(y));
+
+    if (typeof originalOpen === "function") {
+      originalOpen(overlayEl, e);
+    }
+  };
+
+  window.closeOverlayWithLiquidWave = function (overlayEl, clickEvent) {
+    if (!overlayEl || overlayEl.classList.contains("hidden") || overlayEl.dataset.closing === "true") {
+      return;
+    }
+
+    overlayEl.dataset.closing = "true";
+
+    // Collapse toward the close button if clicked, or back to the original navbar button
+    let x = Number(overlayEl.dataset.originX) || window.innerWidth / 2;
+    let y = Number(overlayEl.dataset.originY) || 44;
+
+    if (
+      clickEvent &&
+      typeof clickEvent.clientX === "number" &&
+      (clickEvent.clientX !== 0 || clickEvent.clientY !== 0)
+    ) {
+      x = clickEvent.clientX;
+      y = clickEvent.clientY;
+    }
+
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    // Cancel any frozen 'forwards' fill animations from opening
+    if (typeof overlayEl.getAnimations === "function") {
+      overlayEl.getAnimations().forEach((anim) => anim.cancel());
+    }
+
+    const innerCard = overlayEl.firstElementChild;
+    if (innerCard && typeof innerCard.getAnimations === "function") {
+      innerCard.getAnimations().forEach((anim) => anim.cancel());
+    }
+
+    // 1. Inner glass card spring scale-down
+    if (innerCard && typeof innerCard.animate === "function") {
+      innerCard.animate(
+        [
+          { transform: "translateY(0px) scale(1)", opacity: 1 },
+          { transform: "translateY(14px) scale(0.92)", opacity: 0 }
+        ],
+        {
+          duration: 280,
+          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          fill: "forwards"
+        }
+      );
+    }
+
+    // 2. Outer radial liquid clip-path collapse
+    if (typeof overlayEl.animate === "function") {
+      const collapseAnim = overlayEl.animate(
+        [
+          { clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`, opacity: 1 },
+          { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0 }
+        ],
+        {
+          duration: 360,
+          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          fill: "forwards"
+        }
+      );
+
+      collapseAnim.onfinish = () => {
+        overlayEl.classList.add("hidden");
+        overlayEl.style.display = "none";
+        overlayEl.style.clipPath = "";
+        overlayEl.style.opacity = "";
+        if (innerCard) {
+          innerCard.style.transform = "";
+          innerCard.style.opacity = "";
+        }
+        delete overlayEl.dataset.closing;
+      };
+    } else {
+      overlayEl.classList.add("hidden");
+      overlayEl.style.display = "none";
+      delete overlayEl.dataset.closing;
+    }
+  };
+
+  // Override closeAuthOverlay so Continue/Sign-Up close button also plays the animation
+  window.closeAuthOverlay = function (e) {
+    const authOverlay = document.getElementById("authOverlay");
+    if (authOverlay) window.closeOverlayWithLiquidWave(authOverlay, e);
+  };
+
+  // Capture-phase click interceptor for ALL "✕ Close" buttons & dark backdrop clicks
+  document.addEventListener("click", (e) => {
+    // Case A: Clicked any Close button inside an overlay or profile drawer
+    const closeBtn = e.target.closest(
+      '.support-liquid-overlay button[onclick*="hidden"], ' +
+      '.support-liquid-overlay button[onclick*="close"], ' +
+      '.support-liquid-overlay .close-btn, ' +
+      '#profileDrawer button[onclick*="hidden"]'
+    );
+
+    if (closeBtn) {
+      const parentOverlay = closeBtn.closest(".support-liquid-overlay");
+      if (parentOverlay) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.closeOverlayWithLiquidWave(parentOverlay, e);
+        return;
+      }
+
+      const profileDrawer = closeBtn.closest("#profileDrawer");
+      if (profileDrawer && typeof profileDrawer.animate === "function") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const anim = profileDrawer.animate(
+          [
+            { transform: "translateY(0) scale(1)", opacity: 1 },
+            { transform: "translateY(-10px) scale(0.94)", opacity: 0 }
+          ],
+          { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+        );
+        anim.onfinish = () => {
+          profileDrawer.classList.add("hidden");
+          profileDrawer.style.transform = "";
+          profileDrawer.style.opacity = "";
+        };
+        return;
+      }
+    }
+
+    // Case B: Clicked directly on the dark blurred backdrop outside the card
+    if (e.target.classList && e.target.classList.contains("support-liquid-overlay")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.closeOverlayWithLiquidWave(e.target, e);
+    }
+  }, true);
+
+  // Case C: Pressing Escape key closes whichever overlay is currently open with liquid collapse
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".support-liquid-overlay:not(.hidden)").forEach((ov) => {
+        window.closeOverlayWithLiquidWave(ov, null);
+      });
+    }
+  });
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   DIRECTIONAL SPRING SLIDE ANIMATION FOR LOG IN <-> SIGN UP
+========================================================= */
+window.switchAuthTab = function (tab) {
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+  const tabLoginBtn = document.getElementById("tabLoginBtn");
+  const tabSignupBtn = document.getElementById("tabSignupBtn");
+
+  if (!loginForm || !signupForm) return;
+
+  const isToSignup = tab === "signup";
+  const incomingForm = isToSignup ? signupForm : loginForm;
+  const outgoingForm = isToSignup ? loginForm : signupForm;
+
+  // Update Liquid Glass segmented pill highlight
+  if (tabLoginBtn) tabLoginBtn.classList.toggle("active", !isToSignup);
+  if (tabSignupBtn) tabSignupBtn.classList.toggle("active", isToSignup);
+
+  // Skip animation if already on the requested tab
+  if (!incomingForm.classList.contains("hidden")) return;
+
+  // Cancel any in-flight tab animations
+  if (typeof incomingForm.getAnimations === "function") {
+    incomingForm.getAnimations().forEach((a) => a.cancel());
+  }
+  if (typeof outgoingForm.getAnimations === "function") {
+    outgoingForm.getAnimations().forEach((a) => a.cancel());
+  }
+
+  // Slide direction: Sign Up enters from right (+28px), Log In enters from left (-28px)
+  const enterOffset = isToSignup ? "28px" : "-28px";
+  const exitOffset = isToSignup ? "-22px" : "22px";
+
+  if (typeof outgoingForm.animate === "function") {
+    const outAnim = outgoingForm.animate(
+      [
+        { opacity: 1, transform: "translateX(0px) scale(1)" },
+        { opacity: 0, transform: `translateX(${exitOffset}) scale(0.98)` }
+      ],
+      {
+        duration: 160,
+        easing: "cubic-bezier(0.4, 0, 1, 1)",
+        fill: "forwards"
+      }
+    );
+
+    outAnim.onfinish = () => {
+      outgoingForm.classList.add("hidden");
+      outgoingForm.style.opacity = "";
+      outgoingForm.style.transform = "";
+
+      incomingForm.classList.remove("hidden");
+
+      incomingForm.animate(
+        [
+          { opacity: 0, transform: `translateX(${enterOffset}) scale(0.98)` },
+          { opacity: 1, transform: "translateX(0px) scale(1)" }
+        ],
+        {
+          duration: 300,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards"
+        }
+      );
+    };
+  } else {
+    outgoingForm.classList.add("hidden");
+    incomingForm.classList.remove("hidden");
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   SMOOTH SCROLL-SPY SLIDING PILL FOR MAIN NAVIGATION BAR
+========================================================= */
+(function initSmoothNavScrollPill() {
+  let activeLinkEl = null;
+  let ticking = false;
+
+  function ensureNavContainerAndPill() {
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar) return null;
+
+    let pill = document.getElementById("navScrollSlidingPill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.id = "navScrollSlidingPill";
+      pill.setAttribute("aria-hidden", "true");
+      navBar.prepend(pill);
+    }
+    return { navBar, pill };
+  }
+
+  function movePillToLink(linkEl) {
+    const ctx = ensureNavContainerAndPill();
+    if (!ctx || !linkEl) return;
+
+    const { navBar, pill } = ctx;
+    if (window.innerWidth <= 768) {
+      pill.style.opacity = "0";
+      return;
+    }
+
+    const navRect = navBar.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+
+    if (linkRect.width === 0) return;
+
+    const offsetX = linkRect.left - navRect.left - 5;
+    pill.style.opacity = "1";
+    pill.style.width = `${linkRect.width}px`;
+    pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+
+    navBar.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.classList.toggle("nav-pill-active", a === linkEl);
+    });
+
+    activeLinkEl = linkEl;
+  }
+
+  function detectActiveSectionOnScroll() {
+    ticking = false;
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar) return;
+
+    const sectionLinks = Array.from(navBar.querySelectorAll('a[href^="#"]'));
+    if (!sectionLinks.length) return;
+
+    // Map each navbar link (#home, #filter, #offers, #about) to its target section
+    const targets = sectionLinks
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const sectionEl = document.getElementById(id);
+        return sectionEl ? { link, sectionEl } : null;
+      })
+      .filter(Boolean);
+
+    if (!targets.length) return;
+
+    const scrollY = window.scrollY;
+    const viewportTrigger = scrollY + window.innerHeight * 0.32;
+
+    // Default to Home at the top of the page
+    let chosen = targets[0].link;
+
+    if (scrollY < 140) {
+      chosen = targets[0].link;
+    } else if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 60) {
+      // At bottom of page -> highlight final section (About)
+      chosen = targets[targets.length - 1].link;
+    } else {
+      for (let i = 0; i < targets.length; i++) {
+        const rect = targets[i].sectionEl.getBoundingClientRect();
+        const topInDoc = rect.top + scrollY;
+        if (viewportTrigger >= topInDoc) {
+          chosen = targets[i].link;
+        }
+      }
+    }
+
+    if (chosen !== activeLinkEl) {
+      movePillToLink(chosen);
+    }
+  }
+
+  function onScrollOrResize() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(detectActiveSectionOnScroll);
+    }
+  }
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", () => {
+    if (activeLinkEl) movePillToLink(activeLinkEl);
+    onScrollOrResize();
+  }, { passive: true });
+
+  // Smooth scroll + instant pill glide when clicking Home, Filter, Offers, or About
+  document.addEventListener("click", (e) => {
+    const navLink = e.target.closest('.nav-right-pill-container a[href^="#"]');
+    if (!navLink) return;
+
+    const href = navLink.getAttribute("href");
+    const targetEl = href && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+
+    movePillToLink(navLink);
+
+    if (href === "#home") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (targetEl) {
+      e.preventDefault();
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // Initialize once sections finish injecting into index.html
+  const observer = new MutationObserver(() => {
+    const homeLink = document.querySelector('.nav-right-pill-container a[href="#home"]');
+    if (homeLink && !activeLinkEl) {
+      movePillToLink(homeLink);
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", detectActiveSectionOnScroll);
+})();
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   INSTANT-MOUNT WHITE SLIDING PILL ON HOME & SCROLL-SPY
+========================================================= */
+(function initBlackCapsuleSlidingPill() {
+  let activeLink = null;
+  let rafScheduled = false;
+
+  function getOrCreatePill(navBar) {
+    let pill = document.getElementById("navScrollSlidingPill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.id = "navScrollSlidingPill";
+      pill.setAttribute("aria-hidden", "true");
+      navBar.prepend(pill);
+    }
+    return pill;
+  }
+
+  function snapOrSlidePillTo(linkEl) {
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar || !linkEl) return;
+
+    const pill = getOrCreatePill(navBar);
+
+    if (window.innerWidth <= 768) {
+      pill.style.opacity = "0";
+      return;
+    }
+
+    const navRect = navBar.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+    if (linkRect.width <= 0) return;
+
+    const leftOffset = linkRect.left - navRect.left - 5;
+    pill.style.opacity = "1";
+    pill.style.width = `${linkRect.width}px`;
+    pill.style.transform = `translate3d(${leftOffset}px, 0, 0)`;
+
+    navBar.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.classList.toggle("nav-pill-active", a === linkEl);
+    });
+
+    activeLink = linkEl;
+  }
+
+  function updatePillOnScroll() {
+    rafScheduled = false;
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar) return;
+
+    const links = Array.from(navBar.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+
+    const pairs = links
+      .map((link) => {
+        const targetId = link.getAttribute("href").slice(1);
+        const sec = document.getElementById(targetId);
+        return sec ? { link, sec } : null;
+      })
+      .filter(Boolean);
+
+    if (!pairs.length) return;
+
+    const scrollTop = window.scrollY;
+    const triggerLine = scrollTop + window.innerHeight * 0.34;
+    let targetLink = pairs[0].link; // Default to Home
+
+    if (scrollTop < 120) {
+      targetLink = pairs[0].link;
+    } else if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 60) {
+      targetLink = pairs[pairs.length - 1].link;
+    } else {
+      for (let i = 0; i < pairs.length; i++) {
+        const topPos = pairs[i].sec.getBoundingClientRect().top + scrollTop;
+        if (triggerLine >= topPos) {
+          targetLink = pairs[i].link;
+        }
+      }
+    }
+
+    snapOrSlidePillTo(targetLink);
+  }
+
+  function scheduleScrollCheck() {
+    if (!rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(updatePillOnScroll);
+    }
+  }
+
+  window.addEventListener("scroll", scheduleScrollCheck, { passive: true });
+  window.addEventListener("resize", scheduleScrollCheck, { passive: true });
+
+  // Poll briefly during initial section injection so Home gets the white pill immediately
+  let bootAttempts = 0;
+  const bootTimer = setInterval(() => {
+    const homeLink = document.querySelector('.nav-right-pill-container a[href="#home"]');
+    if (homeLink) {
+      snapOrSlidePillTo(homeLink);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updatePillOnScroll());
+      }
+      clearInterval(bootTimer);
+    }
+    bootAttempts++;
+    if (bootAttempts > 40) clearInterval(bootTimer);
+  }, 60);
+})();
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BOLD WHITE PILL-SHAPED SCROLL HIGHLIGHT CONTROLLER
+========================================================= */
+(function initBoldWhiteNavbarPill() {
+  let currentActiveLink = null;
+  let scrollTicking = false;
+
+  function ensureBoldPill(navBar) {
+    // Clean up older pill element if present so only one crisp pill renders
+    const legacyPill = document.getElementById("navScrollSlidingPill");
+    if (legacyPill) legacyPill.remove();
+
+    let pill = document.getElementById("navBoldWhitePill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.id = "navBoldWhitePill";
+      pill.setAttribute("aria-hidden", "true");
+      navBar.prepend(pill);
+    }
+    return pill;
+  }
+
+  function glideBoldPillTo(linkEl) {
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar || !linkEl) return;
+
+    const pill = ensureBoldPill(navBar);
+
+    if (window.innerWidth <= 768) {
+      pill.style.opacity = "0";
+      return;
+    }
+
+    const navRect = navBar.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+    if (linkRect.width <= 0 || linkRect.height <= 0) return;
+
+    const x = linkRect.left - navRect.left;
+
+    // Subtle liquid pill stretch effect when moving to a different section
+    const isChanging = currentActiveLink && currentActiveLink !== linkEl;
+
+    pill.style.opacity = "1";
+    pill.style.width = `${linkRect.width}px`;
+    pill.style.height = `${linkRect.height}px`;
+    pill.style.transform = isChanging
+      ? `translate3d(${x}px, -50%, 0) scaleX(1.08) scaleY(0.94)`
+      : `translate3d(${x}px, -50%, 0) scaleX(1) scaleY(1)`;
+
+    if (isChanging) {
+      clearTimeout(pill._settleTimer);
+      pill._settleTimer = setTimeout(() => {
+        pill.style.transform = `translate3d(${x}px, -50%, 0) scaleX(1) scaleY(1)`;
+      }, 170);
+    }
+
+    navBar.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.classList.toggle("nav-pill-active", a === linkEl);
+    });
+
+    currentActiveLink = linkEl;
+  }
+
+  function syncPillWithScrollPosition() {
+    scrollTicking = false;
+    const navBar = document.querySelector(".nav-right-pill-container");
+    if (!navBar) return;
+
+    const sectionLinks = Array.from(navBar.querySelectorAll('a[href^="#"]'));
+    if (!sectionLinks.length) return;
+
+    const mapped = sectionLinks
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        return el ? { link, el } : null;
+      })
+      .filter(Boolean);
+
+    if (!mapped.length) return;
+
+    const y = window.scrollY;
+    const trigger = y + window.innerHeight * 0.34;
+    let target = mapped[0].link; // Default to Home
+
+    if (y < 120) {
+      target = mapped[0].link;
+    } else if (window.innerHeight + y >= document.documentElement.scrollHeight - 60) {
+      target = mapped[mapped.length - 1].link;
+    } else {
+      for (let i = 0; i < mapped.length; i++) {
+        const secTop = mapped[i].el.getBoundingClientRect().top + y;
+        if (trigger >= secTop) {
+          target = mapped[i].link;
+        }
+      }
+    }
+
+    glideBoldPillTo(target);
+  }
+
+  function onViewportChange() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(syncPillWithScrollPosition);
+    }
+  }
+
+  window.addEventListener("scroll", onViewportChange, { passive: true });
+  window.addEventListener("resize", () => {
+    if (currentActiveLink) glideBoldPillTo(currentActiveLink);
+    onViewportChange();
+  }, { passive: true });
+
+  // Instant pill glide on click
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('.nav-right-pill-container a[href^="#"]');
+    if (link) glideBoldPillTo(link);
+  });
+
+  // Boot immediately once navbar & fonts load
+  let attempts = 0;
+  const initInterval = setInterval(() => {
+    const homeBtn = document.querySelector('.nav-right-pill-container a[href="#home"]');
+    if (homeBtn) {
+      glideBoldPillTo(homeBtn);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => syncPillWithScrollPosition());
+      }
+      clearInterval(initInterval);
+    }
+    attempts++;
+    if (attempts > 50) clearInterval(initInterval);
+  }, 50);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BULLETPROOF SUBSCRIPTION MODAL OPENER + LIQUID WAVE
+========================================================= */
+window.openSubscriptionOverlay = function (e) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+  // Close mobile "More" sheet if open
+  const moreSheet = document.getElementById("mobileMoreSheet");
+  if (moreSheet) moreSheet.classList.add("hidden");
+
+  const subOverlay =
+    document.getElementById("subscriptionOverlay") ||
+    (typeof findSubscriptionModal === "function" ? findSubscriptionModal() : null);
+
+  if (!subOverlay) {
+    const offersSec = document.getElementById("offers");
+    if (offersSec) offersSec.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  // Cancel any leftover closing animations
+  if (typeof subOverlay.getAnimations === "function") {
+    subOverlay.getAnimations().forEach((a) => a.cancel());
+  }
+
+  // Reveal overlay cleanly
+  subOverlay.classList.remove("hidden");
+  subOverlay.style.display = "flex";
+  subOverlay.style.opacity = "1";
+  subOverlay.style.pointerEvents = "auto";
+  delete subOverlay.dataset.closing;
+
+  // Calculate origin coordinates from click or Subscription button
+  let x = window.innerWidth - 260;
+  let y = 44;
+  if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
+    x = e.clientX;
+    y = e.clientY;
+  } else {
+    const btn = document.getElementById("subscriptionNavBtn") || document.getElementById("mobileSubMoreBtn");
+    if (btn) {
+      const rect = btn.getBoundingClientRect();
+      if (rect.width > 0) {
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+    }
+  }
+
+  subOverlay.dataset.originX = String(Math.round(x));
+  subOverlay.dataset.originY = String(Math.round(y));
+
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // Radial liquid-wave expand animation
+  if (typeof subOverlay.animate === "function") {
+    subOverlay.animate(
+      [
+        { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.75 },
+        { clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`, opacity: 1 }
+      ],
+      {
+        duration: 420,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }
+    );
+  }
+
+  const card = subOverlay.firstElementChild;
+  if (card && typeof card.animate === "function") {
+    card.animate(
+      [
+        { transform: "translateY(16px) scale(0.94)", opacity: 0 },
+        { transform: "translateY(0px) scale(1)", opacity: 1 }
+      ],
+      {
+        duration: 380,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }
+    );
+  }
+};
+
+// Ensure capture-phase click listener always invokes the new window.openSubscriptionOverlay
+document.addEventListener("click", (e) => {
+  const subTrigger = e.target.closest(
+    '#subscriptionNavBtn, #mobileSubMoreBtn, button[onclick*="openSubscriptionOverlay"]'
+  );
+  if (subTrigger) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.openSubscriptionOverlay(e);
+  }
+}, true);

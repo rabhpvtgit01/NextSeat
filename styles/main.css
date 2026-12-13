@@ -1131,3 +1131,1414 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     white-space: nowrap !important;
   }
 }
+
+
+
+
+/* =========================================================
+   LIQUID GLASS PILL DROPDOWNS (FIELD, VIBES & GENDER PILL)
+========================================================= */
+.sr-only-filter {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.liquid-filter-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  z-index: 40;
+}
+
+.liquid-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.liquid-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 158px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+}
+
+:root[data-theme="dark"] .liquid-dropdown-trigger {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(15, 23, 42, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="light"] .liquid-dropdown-trigger {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(240, 248, 255, 0.72));
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.liquid-dropdown-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.dropdown-chevron {
+  font-size: 0.82rem;
+  opacity: 0.8;
+  transition: transform 0.22s ease;
+}
+
+.liquid-dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+/* Liquid Glass Floating Menu Panel */
+.liquid-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 245px;
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 26px;
+  z-index: 220;
+  backdrop-filter: blur(26px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
+  animation: liquidMenuReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] .liquid-dropdown-menu {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.78) 0%,
+    rgba(10, 15, 28, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px rgba(255, 255, 255, 0.32);
+}
+
+:root[data-theme="light"] .liquid-dropdown-menu {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(235, 245, 255, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+}
+
+.liquid-dropdown-menu.hidden {
+  display: none !important;
+}
+
+/* Pill-Shaped Options Inside the Dropdown */
+.liquid-option-pill {
+  width: 100%;
+  text-align: left;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+  touch-action: manipulation;
+}
+
+:root[data-theme="light"] .liquid-option-pill {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.liquid-option-pill:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.38);
+  transform: translateX(2px);
+}
+
+.liquid-option-pill.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* Pill-Shaped Same-Gender Only Button Matching Aviation Theme */
+.gender-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
+}
+
+:root[data-theme="dark"] .gender-pill-toggle {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(15, 23, 42, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="light"] .gender-pill-toggle {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(240, 248, 255, 0.72));
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.gender-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.55);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Active State for Same-Gender Pill */
+.gender-pill-toggle.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(14, 165, 233, 0.16)) !important;
+  border-color: rgba(56, 189, 248, 0.7) !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+:root[data-theme="light"] .gender-pill-toggle.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(56, 189, 248, 0.22)) !important;
+  border-color: rgba(2, 132, 199, 0.65) !important;
+  color: #0369a1 !important;
+}
+
+.gender-pill-toggle.active .gender-pill-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+@keyframes liquidMenuReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .liquid-filter-bar {
+    border-radius: 26px !important;
+    padding: 12px !important;
+  }
+
+  .liquid-dropdown,
+  .liquid-dropdown-trigger,
+  .gender-pill-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .liquid-dropdown-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   SINGLE-LINE ALIGNMENT FOR ALL THREE FILTER PILLS (> 768PX)
+========================================================= */
+@media (min-width: 769px) {
+  #filter .section-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #customFilterBar.liquid-filter-bar {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 6px 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #customFilterBar .liquid-dropdown {
+    flex-shrink: 0 !important;
+  }
+
+  #customFilterBar .liquid-dropdown-trigger {
+    min-width: 132px !important;
+    padding: 9px 14px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+
+  #customFilterBar .gender-pill-toggle {
+    padding: 9px 14px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   EXTENDED SIGN-UP PILL INPUTS & TERMS CHECKBOX STYLING
+========================================================= */
+.auth-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 2px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-tab-btn.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.auth-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form-stack.hidden {
+  display: none !important;
+}
+
+.auth-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .auth-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-field-group label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding-left: 6px;
+}
+
+.auth-field-group input,
+.auth-pill-select {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 14, 24, 0.72);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root[data-theme="light"] .auth-field-group input,
+:root[data-theme="light"] .auth-pill-select {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.auth-field-group input:focus,
+.auth-pill-select:focus {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.terms-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 6px 2px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.terms-checkbox-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-inline-link {
+  color: #38bdf8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-theme="light"] .terms-inline-link {
+  color: #0284c7;
+}
+
+
+
+
+
+
+
+/* =========================================================
+   WELCOME BACK & SIGN-UP HAPPY AVIATION CHARACTER BANNERS
+========================================================= */
+.auth-mascot-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-mascot-theme {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.55));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.signup-mascot-theme {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(15, 23, 42, 0.55));
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+:root[data-theme="light"] .login-mascot-theme {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(240, 249, 255, 0.75));
+  border-color: rgba(2, 132, 199, 0.25);
+}
+
+:root[data-theme="light"] .signup-mascot-theme {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.85), rgba(236, 253, 245, 0.75));
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+.auth-mascot-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-mascot-title {
+  margin: 0 0 4px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.auth-mascot-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.auth-character-badge {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="light"] .auth-character-badge {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.happy-character-svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+
+/* Gentle Happy Animations for Both Characters */
+.captain-bounce {
+  animation: mascotBob 2.6s ease-in-out infinite;
+}
+
+.captain-wave-hand {
+  transform-origin: 74px 56px;
+  animation: captainWave 1.8s ease-in-out infinite;
+}
+
+.flyer-float {
+  animation: mascotFloat 2.8s ease-in-out infinite;
+}
+
+.sparkle-pulse {
+  animation: sparkleTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes mascotBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes captainWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   COMPACT SLIM GREETING STRIP FOR LOG IN & SIGN UP
+========================================================= */
+.auth-mascot-banner {
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  gap: 10px !important;
+  margin-bottom: 2px !important;
+}
+
+.auth-mascot-title {
+  font-size: 0.92rem !important;
+  margin: 0 0 1px !important;
+  line-height: 1.15 !important;
+}
+
+.auth-mascot-sub {
+  font-size: 0.74rem !important;
+  line-height: 1.25 !important;
+}
+
+.auth-character-badge {
+  width: 46px !important;
+  height: 46px !important;
+}
+
+.happy-character-svg {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   AESTHETIC LIQUID GLASS ROUNDED CHECKBOX (TERMS & SAFETY)
+========================================================= */
+.terms-checkbox-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 10px 14px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: border-color 0.22s ease, background 0.22s ease !important;
+}
+
+:root[data-theme="light"] .terms-checkbox-row {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+.terms-checkbox-row:hover {
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  background: rgba(56, 189, 248, 0.06) !important;
+}
+
+.terms-checkbox-row input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative !important;
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  margin-top: 1px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Unchecked Liquid Glass State (Dark & Light) */
+:root[data-theme="dark"] .terms-checkbox-row input[type="checkbox"] {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(15, 23, 42, 0.7)) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 4px 10px rgba(0, 0, 0, 0.25) !important;
+}
+
+:root[data-theme="light"] .terms-checkbox-row input[type="checkbox"] {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(226, 232, 240, 0.75)) !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+
+.terms-checkbox-row input[type="checkbox"]:hover {
+  border-color: #38bdf8 !important;
+  transform: scale(1.06);
+}
+
+.terms-checkbox-row input[type="checkbox"]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important;
+}
+
+/* Checked Aviation Sky Glow State */
+.terms-checkbox-row input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  border-color: #7dd3fc !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+  transform: scale(1.02);
+}
+
+/* Crisp Animated White Checkmark */
+.terms-checkbox-row input[type="checkbox"]::after {
+  content: "" !important;
+  width: 5px !important;
+  height: 10px !important;
+  border: solid #ffffff !important;
+  border-width: 0 2.4px 2.4px 0 !important;
+  transform: rotate(45deg) scale(0) !important;
+  transform-origin: center !important;
+  margin-bottom: 2px !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.terms-checkbox-row input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   COMPACT 18PX LIQUID GLASS CHECKBOX + COMPLETE SVG TICK
+========================================================= */
+.terms-checkbox-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 14px !important;
+  border-radius: 16px !important;
+}
+
+.terms-checkbox-row input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 18px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  outline: none !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 12px 12px !important;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Remove old border-hack pseudo-element */
+.terms-checkbox-row input[type="checkbox"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Unchecked Liquid Glass Box */
+:root[data-theme="dark"] .terms-checkbox-row input[type="checkbox"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+:root[data-theme="light"] .terms-checkbox-row input[type="checkbox"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.terms-checkbox-row input[type="checkbox"]:hover {
+  border-color: #38bdf8 !important;
+  transform: scale(1.06);
+}
+
+/* Checked State with Crisp Complete SVG Checkmark */
+.terms-checkbox-row input[type="checkbox"]:checked {
+  background-color: #0ea5e9 !important;
+  border-color: #7dd3fc !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.2 8.4L6.4 11.6L12.8 4.6' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BULLETPROOF CUSTOM LIQUID GLASS TICK BOX (.custom-glass-tick)
+========================================================= */
+.terms-checkbox-row {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+/* Keep native checkbox accessible for form validation, invisible on screen */
+.terms-checkbox-row input.native-hidden-check {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Crisp 19px Liquid Glass Rounded Box */
+.custom-glass-tick {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .custom-glass-tick {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="light"] .custom-glass-tick {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(15, 23, 42, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.terms-checkbox-row:hover .custom-glass-tick {
+  border-color: #38bdf8;
+  transform: scale(1.06);
+}
+
+.custom-glass-tick svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Active Checked State */
+.terms-checkbox-row input.native-hidden-check:checked + .custom-glass-tick {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  border-color: #7dd3fc !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+.terms-checkbox-row input.native-hidden-check:checked + .custom-glass-tick svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   LIQUID GLASS LOG IN <-> SIGN UP SLIDING PILL & FORM GLIDE
+========================================================= */
+.auth-extended-card .drawer-header > div:first-child {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+:root[data-theme="light"] .auth-extended-card .drawer-header > div:first-child {
+  background: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.auth-tab-btn {
+  position: relative !important;
+  z-index: 2 !important;
+  border-bottom: none !important;
+  padding: 7px 18px !important;
+  border-radius: 999px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  color: var(--text-secondary) !important;
+  transition: color 0.25s ease, transform 0.18s ease !important;
+}
+
+.auth-tab-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+.auth-tab-btn.active {
+  color: var(--accent-contrast, #09090b) !important;
+  background: var(--accent, #ffffff) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
+}
+
+.auth-extended-card {
+  overflow-x: hidden !important;
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.auth-form-stack {
+  will-change: transform, opacity;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   LIQUID GLASS SEGMENTED NAVBAR + SCROLL-SLIDING ACTIVE PILL
+========================================================= */
+@media (min-width: 769px) {
+  .nav-right-pill-container {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  }
+
+  :root[data-theme="dark"] .nav-right-pill-container {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(15, 23, 42, 0.45) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(240, 248, 255, 0.62) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow:
+      0 10px 28px rgba(15, 23, 42, 0.1),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+  }
+
+  /* Sliding Active Pill Indicator (Matches Log In / Sign Up Capsule) */
+  #navScrollSlidingPill {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: var(--accent, #ffffff);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform, width;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease;
+  }
+
+  /* Keep All Nav Items Above the Sliding Pill */
+  .nav-right-pill-container > a,
+  .nav-right-pill-container > button {
+    position: relative !important;
+    z-index: 2 !important;
+    border-radius: 999px !important;
+    transition: color 0.28s ease, background 0.22s ease, transform 0.18s ease !important;
+  }
+
+  /* Remove Static Borders on Scroll-Tracked Links so the Gliding Pill Shines */
+  .nav-right-pill-container > a[href^="#"] {
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  .nav-right-pill-container > a[href^="#"]:hover {
+    color: var(--text-primary) !important;
+  }
+
+  /* High-Contrast Text Inside the Active Gliding Pill */
+  .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: var(--accent-contrast, #09090b) !important;
+    font-weight: 800 !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   DEEP BLACK NAVBAR CAPSULE + SOLID WHITE SLIDING PILL
+   (Matches Log In / Sign Up Switcher Exact Style)
+========================================================= */
+@media (min-width: 769px) {
+  .nav-right-pill-container {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    background: #141417 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container {
+    background: #141417 !important;
+    border: 1px solid rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22) !important;
+  }
+
+  /* Solid White Sliding Pill Highlight (Starts on Home & Glides on Scroll) */
+  #navScrollSlidingPill {
+    position: absolute !important;
+    top: 5px !important;
+    left: 5px !important;
+    height: calc(100% - 10px) !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    will-change: transform, width !important;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease !important;
+  }
+
+  /* Keep All Nav Items Above the Sliding Pill */
+  .nav-right-pill-container > a,
+  .nav-right-pill-container > button {
+    position: relative !important;
+    z-index: 2 !important;
+    border-radius: 999px !important;
+    transition: color 0.25s ease, background 0.2s ease, transform 0.18s ease !important;
+  }
+
+  /* Clean Borderless Text Pills for Scroll-Tracked Links (Home, Filter, Offers, About) */
+  .nav-right-pill-container > a[href^="#"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 700 !important;
+  }
+
+  .nav-right-pill-container > a[href^="#"]:hover {
+    color: #ffffff !important;
+  }
+
+  /* Crisp Dark Text Inside the White Gliding Pill */
+  .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #09090b !important;
+    font-weight: 800 !important;
+  }
+
+  /* Sleek Dark Pills for Action Buttons (Wallet, Services, Theme, Subscription) */
+  .nav-right-pill-container > button.ghost-btn {
+    background: #1f1f24 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+  }
+
+  .nav-right-pill-container > button.ghost-btn:hover {
+    background: #2a2a31 !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+  }
+
+  /* Continue Button Keeps Crisp White Pill Look */
+  .nav-right-pill-container > button.primary-btn {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border: none !important;
+    font-weight: 800 !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   EXACT NEXTSEAT LOGO-PILL BACKGROUND MATCH FOR RIGHT NAVBAR
+   + CRISP SOLID WHITE SLIDING SCROLL HIGHLIGHT
+========================================================= */
+@media (min-width: 769px) {
+  /* Match .brand-pill-container exact surface, border, blur & shadow */
+  .glass-nav-split .nav-right-pill-container.glass-panel,
+  .nav-right-pill-container {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    background: var(--glass-bg, rgba(18, 19, 23, 0.88)) !important;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14)) !important;
+    box-shadow: var(--glass-shadow, 0 12px 32px rgba(0, 0, 0, 0.45)) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  }
+
+  /* Solid White Sliding Pill (Matches Continue Button & Logo Badge) */
+  .nav-right-pill-container #navScrollSlidingPill {
+    position: absolute !important;
+    top: 5px !important;
+    left: 5px !important;
+    height: calc(100% - 10px) !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    will-change: transform, width !important;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container #navScrollSlidingPill {
+    background: #09090b !important;
+  }
+
+  /* Remove Individual Bubble Rings on Scroll Links (Home, Filter, Offers, About) */
+  .nav-right-pill-container > a.glass-pill-btn,
+  .nav-right-pill-container > a[href^="#"] {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.78)) !important;
+    font-weight: 700 !important;
+  }
+
+  .nav-right-pill-container > a[href^="#"]:hover {
+    color: var(--text-primary, #ffffff) !important;
+  }
+
+  /* Dark High-Contrast Text Inside the White Gliding Pill */
+  .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #09090b !important;
+    font-weight: 800 !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #ffffff !important;
+  }
+
+  /* Action Pills (Wallet, Services, Theme, Subscription) Match Logo Pill Tone */
+  .nav-right-pill-container > button.ghost-btn {
+    position: relative !important;
+    z-index: 2 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14)) !important;
+    color: var(--text-primary) !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > button.ghost-btn {
+    background: rgba(15, 23, 42, 0.05) !important;
+  }
+
+  /* Continue Pill */
+  .nav-right-pill-container > button.primary-btn {
+    position: relative !important;
+    z-index: 2 !important;
+    background: var(--accent, #ffffff) !important;
+    color: var(--accent-contrast, #09090b) !important;
+    border: none !important;
+    font-weight: 800 !important;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================================
+   BOLD PURE-WHITE PILL-SHAPED SCROLL HIGHLIGHT IN NAVBAR
+========================================================= */
+@media (min-width: 769px) {
+  .nav-right-pill-container {
+    position: relative !important;
+    isolation: isolate !important;
+  }
+
+  /* Bold Solid White Capsule Pill That Glides & Morphs on Scroll */
+  #navBoldWhitePill {
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+    box-shadow:
+      0 6px 20px rgba(255, 255, 255, 0.28),
+      0 4px 12px rgba(0, 0, 0, 0.35) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    will-change: transform, width, height !important;
+    transition:
+      transform 0.44s cubic-bezier(0.34, 1.36, 0.64, 1),
+      width 0.38s cubic-bezier(0.34, 1.36, 0.64, 1),
+      height 0.32s ease,
+      opacity 0.2s ease !important;
+  }
+
+  :root[data-theme="light"] #navBoldWhitePill {
+    background: #09090b !important;
+    border-color: #09090b !important;
+    box-shadow: 0 6px 18px rgba(9, 9, 11, 0.28) !important;
+  }
+
+  /* Ensure Navbar Links Sit Cleanly Above the Bold White Pill */
+  .nav-right-pill-container > a[href^="#"] {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 700 !important;
+    transition: color 0.24s ease !important;
+  }
+
+  .nav-right-pill-container > a[href^="#"]:hover {
+    color: #ffffff !important;
+  }
+
+  /* Bold High-Contrast Dark Text Inside the White Pill */
+  .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #09090b !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #ffffff !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   EXACT LOG IN / SIGN UP BOLD WHITE PILL STYLE FOR NAVBAR
+========================================================= */
+@media (min-width: 769px) {
+  /* Deep Matte Capsule Matching Log In / Sign Up Outer Pill */
+  .glass-nav-split .nav-right-pill-container.glass-panel,
+  .nav-right-pill-container {
+    background: #18181b !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    padding: 5px !important;
+  }
+
+  /* Bold, Solid Pure-White Active Pill (Exact Match to "Log In" Active Pill) */
+  .nav-right-pill-container #navBoldWhitePill {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    opacity: 1 !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container #navBoldWhitePill {
+    background: #09090b !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  /* Inactive Links Match "Sign Up" Text Tone */
+  .nav-right-pill-container > a[href^="#"] {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 700 !important;
+    padding: 8px 18px !important;
+  }
+
+  /* Active Link Matches "Log In" Bold Dark Text */
+  .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #09090b !important;
+    font-weight: 800 !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #ffffff !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   LIGHT MODE PURE WHITE NAVBAR + BLACK TEXT FIX
+========================================================= */
+@media (min-width: 769px) {
+  /* Light Mode Outer Navbar Capsule: Pure White Matching Left Logo Pill */
+  :root[data-theme="light"] .glass-nav-split .nav-right-pill-container.glass-panel,
+  :root[data-theme="light"] .nav-right-pill-container {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow:
+      0 10px 28px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  /* Light Mode Nav Links: Crisp Black Text */
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"] {
+    color: #09090b !important;
+    font-weight: 700 !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"]:hover {
+    color: #000000 !important;
+  }
+
+  /* Light Mode Sliding Active Pill: Bold Black Pill with Pure White Text */
+  :root[data-theme="light"] .nav-right-pill-container #navBoldWhitePill {
+    background: #09090b !important;
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.24) !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > a[href^="#"].nav-pill-active {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+  }
+
+  /* Light Mode Action Buttons (Wallet, Services, Dark Mode, Subscription): Soft White/Slate Pill with Black Text */
+  :root[data-theme="light"] .nav-right-pill-container > button.ghost-btn {
+    background: #f4f4f5 !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    color: #09090b !important;
+    font-weight: 700 !important;
+  }
+
+  :root[data-theme="light"] .nav-right-pill-container > button.ghost-btn:hover {
+    background: #e4e4e7 !important;
+  }
+
+  /* Light Mode Continue Button: Bold Black Pill with White Text */
+  :root[data-theme="light"] .nav-right-pill-container > button.primary-btn {
+    background: #09090b !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 800 !important;
+  }
+}

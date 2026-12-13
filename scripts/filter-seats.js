@@ -132,3 +132,100 @@ function copySeatPlan() {
   navigator.clipboard?.writeText(text);
   showToast(`Copied: "${text}"`);
 }
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   CUSTOM LIQUID GLASS PILL DROPDOWNS & GENDER PILL CONTROLLER
+========================================================= */
+function closeAllLiquidDropdowns(exceptDropdown) {
+  document.querySelectorAll(".liquid-dropdown").forEach((dd) => {
+    if (dd !== exceptDropdown) {
+      dd.classList.remove("open");
+      const menu = dd.querySelector(".liquid-dropdown-menu");
+      const trigger = dd.querySelector(".liquid-dropdown-trigger");
+      if (menu) menu.classList.add("hidden");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function toggleGenderPillFilter() {
+  const checkbox = document.getElementById("sameGenderFilter");
+  const pillBtn = document.getElementById("sameGenderPillBtn");
+  if (!checkbox || !pillBtn) return;
+
+  checkbox.checked = !checkbox.checked;
+  pillBtn.classList.toggle("active", checkbox.checked);
+  pillBtn.setAttribute("aria-pressed", String(checkbox.checked));
+
+  // Trigger existing change listener in filter-seats.js
+  checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+document.addEventListener("click", (e) => {
+  // 1. Toggle clicked Liquid Glass Dropdown
+  const trigger = e.target.closest(".liquid-dropdown-trigger");
+  if (trigger) {
+    e.preventDefault();
+    e.stopPropagation();
+    const dropdown = trigger.closest(".liquid-dropdown");
+    const menu = dropdown.querySelector(".liquid-dropdown-menu");
+    const willOpen = menu.classList.contains("hidden");
+
+    closeAllLiquidDropdowns(dropdown);
+
+    if (willOpen) {
+      dropdown.classList.add("open");
+      menu.classList.remove("hidden");
+      trigger.setAttribute("aria-expanded", "true");
+    } else {
+      dropdown.classList.remove("open");
+      menu.classList.add("hidden");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+    return;
+  }
+
+  // 2. Select a Pill Option inside Field or Vibes menu
+  const optionBtn = e.target.closest(".liquid-option-pill");
+  if (optionBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const dropdown = optionBtn.closest(".liquid-dropdown");
+    const targetSelectId = dropdown.getAttribute("data-target-select");
+    const labelSpan = dropdown.querySelector(".dropdown-label");
+    const selectedValue = optionBtn.getAttribute("data-value");
+
+    // Highlight selected pill
+    dropdown.querySelectorAll(".liquid-option-pill").forEach((btn) => {
+      btn.classList.remove("active");
+    });
+    optionBtn.classList.add("active");
+
+    if (labelSpan) {
+      labelSpan.textContent = optionBtn.textContent.trim();
+    }
+
+    // Sync hidden <select> and trigger existing flyer pool filtering
+    const hiddenSelect = document.getElementById(targetSelectId);
+    if (hiddenSelect) {
+      hiddenSelect.value = selectedValue;
+      hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    closeAllLiquidDropdowns(null);
+    return;
+  }
+
+  // 3. Close dropdowns when clicking anywhere outside
+  if (!e.target.closest(".liquid-dropdown")) {
+    closeAllLiquidDropdowns(null);
+  }
+});

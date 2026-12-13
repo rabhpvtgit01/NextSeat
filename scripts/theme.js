@@ -1,10 +1,9 @@
 /* =========================================================
-   LIGHT / DARK THEME ENGINE + FULL-SCREEN LIQUID WAVE
+   LIGHT / DARK THEME ENGINE + SYMMETRIC BOOMERANG LIQUID WAVE
 ========================================================= */
 function applyThemeState(theme) {
   const isLight = theme === "light";
 
-  // Set on both <html> and <body> so every CSS selector in theme.css responds
   document.documentElement.setAttribute("data-theme", theme);
   document.body.setAttribute("data-theme", theme);
   document.documentElement.classList.toggle("light-theme", isLight);
@@ -28,7 +27,7 @@ function triggerLiquidThemeWave(e) {
     "dark";
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
-  // Find click origin coordinates
+  // Find exact click coordinates
   let x = window.innerWidth - 220;
   let y = 44;
   if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
@@ -48,7 +47,6 @@ function triggerLiquidThemeWave(e) {
     Math.max(y, window.innerHeight - y)
   );
 
-  // Create liquid wave overlay
   const wave = document.createElement("div");
   wave.style.cssText = `
     position: fixed;
@@ -57,14 +55,15 @@ function triggerLiquidThemeWave(e) {
     pointer-events: none;
     background: ${
       nextTheme === "light"
-        ? "radial-gradient(circle at center, rgba(248,250,252,0.98), rgba(226,232,240,0.95))"
-        : "radial-gradient(circle at center, rgba(18,18,22,0.98), rgba(9,9,11,0.95))"
+        ? "radial-gradient(circle at center, rgba(240,248,255,0.98), rgba(224,242,254,0.96))"
+        : "radial-gradient(circle at center, rgba(14,24,42,0.98), rgba(6,11,20,0.98))"
     };
     clip-path: circle(0px at ${x}px ${y}px);
   `;
   document.body.appendChild(wave);
 
   if (typeof wave.animate === "function") {
+    // 1. Expand radial wave outward from Theme pill
     const expand = wave.animate(
       [
         { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.96 },
@@ -75,11 +74,16 @@ function triggerLiquidThemeWave(e) {
 
     expand.onfinish = () => {
       applyThemeState(nextTheme);
-      const fadeOut = wave.animate(
-        [{ opacity: 1 }, { opacity: 0 }],
-        { duration: 220, easing: "ease-out", fill: "forwards" }
+
+      // 2. Boomerang collapse back into the Theme pill
+      const collapse = wave.animate(
+        [
+          { clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`, opacity: 0.95 },
+          { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.2 }
+        ],
+        { duration: 340, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
       );
-      fadeOut.onfinish = () => wave.remove();
+      collapse.onfinish = () => wave.remove();
     };
   } else {
     applyThemeState(nextTheme);
@@ -92,7 +96,6 @@ function initTheme() {
   applyThemeState(savedTheme);
 }
 
-// Delegated click listener so Theme button works even after dynamic navbar injection
 document.addEventListener("click", (e) => {
   const themeBtn = e.target.closest("#themeToggle, #mobileThemeBtn");
   if (themeBtn) {

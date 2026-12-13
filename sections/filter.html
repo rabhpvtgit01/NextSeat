@@ -1,64 +1,126 @@
 <section id="filter" class="section">
   <div class="section-header">
     <div>
-      <h2>Flight Pool: <span id="activeFlightTitle">6E-5312 (BLR → BOM)</span></h2>
-      <p class="muted">Profiles stay anonymized until mutual opt-in. Filter by domain, vibe, or safety preference.</p>
+      <h2 id="poolHeading">Flight Pool: 6E-5312 (BLR → BOM)</h2>
+      <p class="subtitle">
+        Profiles stay anonymized until mutual opt-in. Filter by field, vibe, or safety preference.
+      </p>
     </div>
 
-    <div class="filter-bar glass-subpanel">
-      <select id="industryFilter" onchange="renderFlyers()">
-        <option value="ALL">All Industries</option>
+    <!-- Custom Liquid Glass Pill Filter Bar -->
+    <div class="filter-bar liquid-filter-bar" id="customFilterBar">
+      <!-- 1. Field (formerly All Industries) -->
+      <div class="liquid-dropdown" data-target-select="industryFilter">
+        <button type="button" class="liquid-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dropdown-label">All Fields</span>
+          <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="liquid-dropdown-menu hidden" role="listbox">
+          <button type="button" class="liquid-option-pill active" data-value="all">All Fields</button>
+          <button type="button" class="liquid-option-pill" data-value="AI & Tech">AI & Tech</button>
+          <button type="button" class="liquid-option-pill" data-value="Startups">Startups</button>
+          <button type="button" class="liquid-option-pill" data-value="Finance & VC">Finance & VC</button>
+          <button type="button" class="liquid-option-pill" data-value="Product & Design">Product & Design</button>
+          <button type="button" class="liquid-option-pill" data-value="Aviation & Aerospace">Aviation & Aerospace</button>
+          <button type="button" class="liquid-option-pill" data-value="Consulting & Strategy">Consulting & Strategy</button>
+          <button type="button" class="liquid-option-pill" data-value="Marketing & Growth">Marketing & Growth</button>
+          <button type="button" class="liquid-option-pill" data-value="Healthcare & BioTech">Healthcare & BioTech</button>
+          <button type="button" class="liquid-option-pill" data-value="Creators & Media">Creators & Media</button>
+        </div>
+      </div>
+
+      <!-- 2. Vibes (formerly All Conversation Vibes) -->
+      <div class="liquid-dropdown" data-target-select="vibeFilter">
+        <button type="button" class="liquid-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dropdown-label">All Vibes</span>
+          <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="liquid-dropdown-menu hidden" role="listbox">
+          <button type="button" class="liquid-option-pill active" data-value="all">All Vibes</button>
+          <button type="button" class="liquid-option-pill" data-value="Deep Brainstorm">Deep Brainstorm</button>
+          <button type="button" class="liquid-option-pill" data-value="Casual Chat">Casual Chat</button>
+          <button type="button" class="liquid-option-pill" data-value="Chat at Takeoff, Work Mid-Flight">Chat at Takeoff, Work Mid-Flight</button>
+          <button type="button" class="liquid-option-pill" data-value="Pitch & Co-Founder Sync">Pitch & Co-Founder Sync</button>
+          <button type="button" class="liquid-option-pill" data-value="Tech & AI Talk">Tech & AI Talk</button>
+          <button type="button" class="liquid-option-pill" data-value="Travel & City Tips">Travel & City Tips</button>
+          <button type="button" class="liquid-option-pill" data-value="Quiet Companion">Quiet Companion</button>
+        </div>
+      </div>
+
+      <!-- 3. Pill-Shaped Gender Preference Toggle -->
+      <button
+        type="button"
+        id="sameGenderPillBtn"
+        class="gender-pill-toggle"
+        aria-pressed="false"
+        onclick="toggleGenderPillFilter()"
+      >
+        <span class="gender-pill-dot"></span>
+        <span>Same-Gender Only</span>
+      </button>
+
+      <!-- Hidden Native Inputs Kept Synced So Existing filter-seats.js Works Zero-Error -->
+      <select id="industryFilter" class="sr-only-filter" aria-hidden="true" tabindex="-1">
+        <option value="all">All Fields</option>
         <option value="AI & Tech">AI & Tech</option>
         <option value="Startups">Startups</option>
-        <option value="Finance">Finance & VC</option>
-        <option value="Design">Product & Design</option>
+        <option value="Finance & VC">Finance & VC</option>
+        <option value="Product & Design">Product & Design</option>
+        <option value="Aviation & Aerospace">Aviation & Aerospace</option>
+        <option value="Consulting & Strategy">Consulting & Strategy</option>
+        <option value="Marketing & Growth">Marketing & Growth</option>
+        <option value="Healthcare & BioTech">Healthcare & BioTech</option>
+        <option value="Creators & Media">Creators & Media</option>
       </select>
 
-      <select id="vibeFilter" onchange="renderFlyers()">
-        <option value="ALL">All Conversation Vibes</option>
-        <option value="Brainstorm">Deep Brainstorm</option>
-        <option value="Casual">Casual Chat</option>
-        <option value="Takeoff Only">Chat at Takeoff, Work Mid-Flight</option>
+      <select id="vibeFilter" class="sr-only-filter" aria-hidden="true" tabindex="-1">
+        <option value="all">All Vibes</option>
+        <option value="Deep Brainstorm">Deep Brainstorm</option>
+        <option value="Casual Chat">Casual Chat</option>
+        <option value="Chat at Takeoff, Work Mid-Flight">Chat at Takeoff, Work Mid-Flight</option>
+        <option value="Pitch & Co-Founder Sync">Pitch & Co-Founder Sync</option>
+        <option value="Tech & AI Talk">Tech & AI Talk</option>
+        <option value="Travel & City Tips">Travel & City Tips</option>
+        <option value="Quiet Companion">Quiet Companion</option>
       </select>
 
-      <label class="toggle-check">
-        <input type="checkbox" id="sameGenderFilter" onchange="renderFlyers()" />
-        <span>Same-Gender Only</span>
-      </label>
+      <input type="checkbox" id="sameGenderFilter" class="sr-only-filter" aria-hidden="true" tabindex="-1" />
     </div>
   </div>
 
+  <!-- Split Workspace: Co-Flyer Cards + Interactive Cabin Seat Map -->
   <div class="desktop-split-workspace">
-    <div id="flyerGrid" class="flyer-grid-desktop"></div>
+    <div>
+      <div id="flyerGrid" class="flyer-grid-desktop"></div>
+    </div>
 
     <aside class="glass-panel seat-sidebar">
-      <div class="seat-sidebar-header">
-        <span class="badge-pill" id="seatStatusBadge">Awaiting Mutual Match</span>
-        <h3 id="seatPanelTitle">A320 Seat-Pair Coordinator</h3>
-        <p class="muted" id="seatPanelSub">Click "Request to Connect" on any flyer card to unlock adjacent seat selection.</p>
-      </div>
-
-      <div class="cabin-legend">
-        <span><i class="dot open"></i> Open</span>
-        <span><i class="dot picked"></i> Your Pair (<strong id="selectedSeatPairText">14A & 14B</strong>)</span>
-      </div>
-
-      <div id="seatMap" class="seat-map"></div>
-
-      <div class="seat-actions">
-        <button class="glass-pill-btn primary-btn full-width" onclick="copySeatPlan()">Copy Seat Plan for Web Check-In</button>
-      </div>
-
-      <div id="ephemeralChatBox" class="chat-box glass-subpanel hidden">
-        <div class="chat-header">
-          <strong>Gate Meetup Chat</strong>
-          <span class="small-label">Auto-deletes 24h post-landing</span>
+      <div class="seat-header-row">
+        <div>
+          <span class="mini-tag">Interactive Seat Map</span>
+          <h3 id="cabinTitle" style="margin-top: 6px;">Airbus A320 • 3-3 Layout</h3>
         </div>
-        <div id="chatMessages" class="chat-messages"></div>
-        <form id="chatForm" class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="e.g., Grab coffee at Gate 12?" required />
-          <button type="submit" class="glass-pill-btn primary-btn">Send</button>
-        </form>
+        <span id="seatStatusPill" class="status-pill">Awaiting Mutual Match</span>
+      </div>
+
+      <p class="subtitle" style="font-size: 0.85rem; margin: 10px 0 16px;">
+        Accept a co-flyer match first, then tap two adjacent seats to lock your ₹299 refundable pair hold.
+      </p>
+
+      <div class="seat-legend">
+        <span><i class="dot free"></i> Available</span>
+        <span><i class="dot match"></i> Match's Row</span>
+        <span><i class="dot selected"></i> Your Pair</span>
+        <span><i class="dot taken"></i> Occupied</span>
+      </div>
+
+      <div id="seatGrid" class="seat-map-grid"></div>
+
+      <div id="seatActionBox" class="glass-subpanel seat-summary-box hidden">
+        <div id="seatSelectionText" style="font-weight: 700; font-size: 0.92rem;"></div>
+        <button id="confirmSeatBtn" class="glass-pill-btn primary-btn" style="width: 100%; margin-top: 12px; justify-content: center;">
+          Lock Adjacent Seats (₹299 Hold)
+        </button>
       </div>
     </aside>
   </div>

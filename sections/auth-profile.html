@@ -1,188 +1,249 @@
-<!-- Profile Drawer (Shown after user logs in or signs up) -->
-<aside id="profileDrawer" class="glass-panel profile-drawer hidden">
-  <div class="drawer-header">
-    <h3>NextSeat Flyer Profile</h3>
-    <button class="icon-close" onclick="toggleProfileDrawer()">✕</button>
-  </div>
-
-  <div class="avatar-section">
-    <img id="drawerAvatarImg" src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" alt="Avatar" class="large-avatar" />
-    <div>
-      <p class="small-label">Select Profile Avatar:</p>
-      <div class="avatar-options">
-        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Saurabh" onclick="changeAvatar(this.src)" />
-        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Aarav" onclick="changeAvatar(this.src)" />
-        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Ananya" onclick="changeAvatar(this.src)" />
-        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Vikram" onclick="changeAvatar(this.src)" />
+<!-- Auth / Log In & Sign Up Liquid Glass Modal -->
+<div id="authOverlay" class="support-liquid-overlay hidden">
+  <div class="glass-panel support-overlay-card auth-extended-card" style="max-width: 520px; width: 100%; max-height: 90dvh; overflow-y: auto;">
+    <div class="drawer-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <button type="button" id="tabLoginBtn" class="auth-tab-btn" onclick="switchAuthTab('login')">Log In</button>
+        <button type="button" id="tabSignupBtn" class="auth-tab-btn active" onclick="switchAuthTab('signup')">Sign Up</button>
       </div>
-    </div>
-  </div>
-
-  <form id="profileForm" class="stack-form">
-    <label>Full Name
-      <input type="text" id="profName" value="Saurabh Nandan" required />
-    </label>
-    <label>Role & Company
-      <input type="text" id="profRole" value="CEO & Head Frontend Dev" required />
-    </label>
-    <label>Verification Status
-      <div class="verified-badge">✓ LinkedIn Verified Flyer</div>
-    </label>
-    <button type="submit" class="glass-pill-btn primary-btn full-width">Save Profile</button>
-    <button type="button" class="glass-pill-btn ghost-btn full-width" onclick="logoutUser()">Log Out</button>
-  </form>
-</aside>
-
-<!-- 1. FULL-SCREEN LIQUID OVERLAY: CONTINUE (LOG IN & SIGN UP) -->
-<div id="authModal" class="support-liquid-overlay hidden">
-  <div class="glass-panel auth-modal-expanded">
-    <div class="drawer-header">
-      <div class="auth-tabs">
-        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Log In</button>
-        <button id="tabSignup" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
-      </div>
-      <button class="glass-pill-btn ghost-btn" onclick="closeAuthOverlay()">✕ Close</button>
+      <button type="button" class="glass-pill-btn ghost-btn" onclick="closeAuthOverlay(event)">✕ Close</button>
     </div>
 
-    <p class="muted" style="margin-bottom: 18px;" id="authSubtitle">
-      Welcome back to NextSeat. Enter your verified flyer credentials to continue.
-    </p>
+    <!-- LOG IN FORM -->
+    <form id="loginForm" class="auth-form-stack hidden" onsubmit="submitNextSeatLogin(event)">
+      <!-- Compact Welcome Back Strip + Happy Captain Character -->
+      <div class="auth-mascot-banner login-mascot-theme">
+        <div class="auth-mascot-copy">
+          <h3 class="auth-mascot-title">Happy to see you back!</h3>
+          <p class="auth-mascot-sub">Sign in to access your flight pool & seat holds.</p>
+        </div>
 
-    <form id="authForm" class="stack-form">
-      <div id="signupNameField" class="hidden">
-        <label>Full Name
-          <input type="text" id="authNameInput" placeholder="e.g., Saurabh Nandan" />
-        </label>
+        <div class="auth-character-badge" aria-hidden="true">
+          <svg class="happy-character-svg captain-bounce" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="50" r="40" fill="url(#captainGlow)" />
+            <path d="M22 86C22 71.6406 33.6406 62 48 62C62.3594 62 74 71.6406 74 86" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M41 63L48 74L55 63" fill="#F8FAFC"/>
+            <path d="M48 67L45.5 79L48 82L50.5 79L48 67Z" fill="#38BDF8"/>
+            <rect x="25" y="71" width="9" height="2.5" rx="1.2" fill="#FBBF24"/>
+            <rect x="62" y="71" width="9" height="2.5" rx="1.2" fill="#FBBF24"/>
+            <circle cx="48" cy="43" r="18" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8"/>
+            <ellipse cx="37.5" cy="46.5" rx="3.2" ry="2" fill="#FB7185" opacity="0.65"/>
+            <ellipse cx="58.5" cy="46.5" rx="3.2" ry="2" fill="#FB7185" opacity="0.65"/>
+            <path d="M38 41C39.2 38.2 42.8 38.2 44 41" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M52 41C53.2 38.2 56.8 38.2 58 41" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M40.5 47.5C42.2 53.5 53.8 53.5 55.5 47.5Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M28 31C30 20 66 20 68 31L63 34H33L28 31Z" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <path d="M31 33.5C38 36.5 58 36.5 65 33.5" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M43 26.5H53L50.5 29H45.5L43 26.5Z" fill="#FBBF24"/>
+            <circle cx="48" cy="26.5" r="2" fill="#FEF08A"/>
+            <g class="captain-wave-hand">
+              <circle cx="77" cy="53" r="6.5" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.6"/>
+              <path d="M72 44C74 41 78 41 80 44" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <defs>
+              <radialGradient id="captainGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(48 50) rotate(90) scale(40)">
+                <stop stop-color="#38BDF8" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
       </div>
-      <label>Work or LinkedIn Email
-        <input type="email" id="authEmailInput" placeholder="saurabh@nextseat.in" required />
+
+      <div class="auth-field-group">
+        <label for="loginEmail">Work or LinkedIn Email</label>
+        <input type="email" id="loginEmail" required placeholder="saurabh@nextseat.in" />
+      </div>
+
+      <div class="auth-field-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" />
+      </div>
+
+      <button type="submit" class="glass-pill-btn primary-btn" style="width: 100%; justify-content: center; margin-top: 6px; padding: 12px;">
+        Log In to NextSeat →
+      </button>
+    </form>
+
+    <!-- SIGN UP FORM -->
+    <form id="signupForm" class="auth-form-stack" onsubmit="submitNextSeatSignup(event)">
+      <!-- Compact Happy To See You Strip + Excited Flyer Character -->
+      <div class="auth-mascot-banner signup-mascot-theme">
+        <div class="auth-mascot-copy">
+          <h3 class="auth-mascot-title">Happy to see you!</h3>
+          <p class="auth-mascot-sub">Create your verified NextSeat flyer pass in seconds.</p>
+        </div>
+
+        <div class="auth-character-badge" aria-hidden="true">
+          <svg class="happy-character-svg flyer-float" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="50" r="40" fill="url(#flyerGlow)" />
+            <path d="M20 26L21.8 30.2L26 32L21.8 33.8L20 38L18.2 33.8L14 32L18.2 30.2L20 26Z" fill="#34D399" class="sparkle-pulse"/>
+            <path d="M76 22L77.4 25.2L80.6 26.6L77.4 28L76 31.2L74.6 28L71.4 26.6L74.6 25.2L76 22Z" fill="#38BDF8" class="sparkle-pulse"/>
+            <path d="M23 86C23 72 34 63 48 63C62 63 73 72 73 86" fill="#0284C7" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M42 63V84M54 63V84" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M29 41C29 27 38 21 48 21C58 21 67 27 67 41C65 34 58 31 48 31C38 31 31 34 29 41Z" fill="#1E293B"/>
+            <circle cx="48" cy="44" r="17.5" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8"/>
+            <ellipse cx="37.5" cy="47.5" rx="3" ry="1.9" fill="#FB7185" opacity="0.65"/>
+            <ellipse cx="58.5" cy="47.5" rx="3" ry="1.9" fill="#FB7185" opacity="0.65"/>
+            <circle cx="41.5" cy="41.5" r="2.7" fill="#0F172A"/>
+            <circle cx="54.5" cy="41.5" r="2.7" fill="#0F172A"/>
+            <circle cx="42.4" cy="40.6" r="1" fill="#FFFFFF"/>
+            <circle cx="55.4" cy="40.6" r="1" fill="#FFFFFF"/>
+            <path d="M41 48.5C43 54 53 54 55 48.5" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"/>
+            <g transform="rotate(-10 72 64)">
+              <rect x="61" y="54" width="22" height="15" rx="4" fill="#FFFFFF" stroke="#34D399" stroke-width="2"/>
+              <line x1="65" y1="59" x2="77" y2="59" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+              <line x1="65" y1="64" x2="73" y2="64" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <defs>
+              <radialGradient id="flyerGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(48 50) rotate(90) scale(40)">
+                <stop stop-color="#34D399" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1. Full Name -->
+      <div class="auth-field-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" required placeholder="e.g., Saurabh Nandan" />
+      </div>
+
+      <!-- 2. Work or LinkedIn Email -->
+      <div class="auth-field-group">
+        <label for="signupEmail">Work or LinkedIn Email</label>
+        <input type="email" id="signupEmail" required placeholder="saurabh@nextseat.in" />
+      </div>
+
+      <!-- 3. Gender & 4. Phone Number -->
+      <div class="auth-two-col">
+        <div class="auth-field-group">
+          <label for="signupGender">Gender</label>
+          <select id="signupGender" required class="auth-pill-select">
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Non-Binary">Non-Binary</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="auth-field-group">
+          <label for="signupPhone">Phone Number</label>
+          <input type="tel" id="signupPhone" required placeholder="+91 98765 43210" />
+        </div>
+      </div>
+
+      <!-- 5. Primary Field & 6. Default Flight Vibe -->
+      <div class="auth-two-col">
+        <div class="auth-field-group">
+          <label for="signupField">Primary Field</label>
+          <select id="signupField" required class="auth-pill-select">
+            <option value="" disabled selected>Select Field</option>
+            <option value="AI & Tech">AI & Tech</option>
+            <option value="Startups">Startups</option>
+            <option value="Finance & VC">Finance & VC</option>
+            <option value="Product & Design">Product & Design</option>
+            <option value="Aviation & Aerospace">Aviation & Aerospace</option>
+            <option value="Consulting & Strategy">Consulting & Strategy</option>
+            <option value="Marketing & Growth">Marketing & Growth</option>
+            <option value="Healthcare & BioTech">Healthcare & BioTech</option>
+            <option value="Creators & Media">Creators & Media</option>
+          </select>
+        </div>
+
+        <div class="auth-field-group">
+          <label for="signupVibe">Default Flight Vibe</label>
+          <select id="signupVibe" required class="auth-pill-select">
+            <option value="" disabled selected>Select Vibe</option>
+            <option value="Deep Brainstorm">Deep Brainstorm</option>
+            <option value="Casual Chat">Casual Chat</option>
+            <option value="Chat at Takeoff, Work Mid-Flight">Chat at Takeoff, Work Mid-Flight</option>
+            <option value="Pitch & Co-Founder Sync">Pitch & Co-Founder Sync</option>
+            <option value="Tech & AI Talk">Tech & AI Talk</option>
+            <option value="Travel & City Tips">Travel & City Tips</option>
+            <option value="Quiet Companion">Quiet Companion</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 7. Password & 8. Confirm Password -->
+      <div class="auth-two-col">
+        <div class="auth-field-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" required minlength="6" placeholder="••••••••" />
+        </div>
+
+        <div class="auth-field-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" required minlength="6" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <!-- 9. Terms & Flyer Safety Policy Checkbox with Custom Liquid Glass Tick -->
+      <label class="terms-checkbox-row" for="signupTermsCheckbox">
+        <input type="checkbox" id="signupTermsCheckbox" class="native-hidden-check" required />
+        <span class="custom-glass-tick" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M3.2 8.4L6.4 11.6L12.8 4.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          I agree to NextSeat's <strong>Terms & Flyer Safety Policy</strong> and
+          <a
+            href="legal/terms.html"
+            class="terms-inline-link"
+            onclick="openTermsWithLiquidWave(event, 'legal/terms.html')"
+          >
+            Terms & Conditions
+          </a>.
+        </span>
       </label>
-      <label>Password
-        <input type="password" placeholder="••••••••" required />
-      </label>
-      <button type="submit" id="authSubmitBtn" class="glass-pill-btn primary-btn full-width" style="margin-top: 6px;">
-        Log In to NextSeat
+
+      <button type="submit" class="glass-pill-btn primary-btn" style="width: 100%; justify-content: center; margin-top: 6px; padding: 12px; font-weight: 800;">
+        Create Verified Account
       </button>
     </form>
   </div>
 </div>
 
-<!-- 2. FULL-SCREEN LIQUID OVERLAY: YEARLY SUBSCRIPTION PLANS + VOUCHER REDEEM -->
+<!-- Profile Drawer -->
+<div id="profileDrawer" class="glass-panel profile-drawer hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+    <span class="mini-tag">Verified Flyer Pass</span>
+    <button type="button" class="glass-pill-btn ghost-btn" style="padding: 4px 10px; font-size: 0.75rem;" onclick="document.getElementById('profileDrawer').classList.add('hidden')">✕</button>
+  </div>
+  <h3 id="profileUserName" style="margin: 0 0 4px;">Flyer</h3>
+  <p id="profileUserMeta" class="subtitle" style="font-size: 0.82rem; margin-bottom: 14px;"></p>
+  <button type="button" class="glass-pill-btn ghost-btn" style="width: 100%; justify-content: center;" onclick="logoutNextSeatUser()">
+    Sign Out
+  </button>
+</div>
+
+<!-- Subscription Modal -->
 <div id="subscriptionOverlay" class="support-liquid-overlay hidden">
-  <div class="glass-panel sub-overlay-card">
-    <div class="drawer-header">
+  <div class="glass-panel sub-overlay-card" style="max-width: 680px; width: 100%;">
+    <div class="drawer-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
       <div>
-        <span class="badge-pill">👑 NextSeat Annual Membership</span>
-        <h2 style="margin-top: 10px;">Choose Your Yearly Flyer Plan</h2>
+        <span class="mini-tag">👑 NextSeat Pro</span>
+        <h2 style="margin-top: 6px;">Upgrade Your Boarding Experience</h2>
       </div>
-      <button class="glass-pill-btn ghost-btn" onclick="closeSubscriptionOverlay()">✕ Close</button>
+      <button type="button" class="glass-pill-btn ghost-btn" onclick="document.getElementById('subscriptionOverlay').classList.add('hidden')">✕ Close</button>
     </div>
-
-    <p class="muted" style="margin-bottom: 18px;">
-      Unlimited flight seat-pairing, priority cabin matching, and zero per-flight ₹299 holds all year long.
-    </p>
-
-    <!-- Redeem Code / Use Voucher Pill Bar -->
-    <div class="glass-subpanel voucher-bar">
-      <div class="voucher-bar-top">
-        <div class="voucher-title-group">
-          <span class="pill-icon-badge">🎟️</span>
-          <div>
-            <strong>Have a Promo Code or Airport Voucher?</strong>
-            <p class="small-label">Try <code>NEXT500</code> (₹500 off) or <code>PARUL1000</code> (₹1,000 student/founder off)</p>
-          </div>
-        </div>
-
-        <form id="voucherForm" class="voucher-input-group" onsubmit="applyVoucherCode(event)">
-          <input type="text" id="voucherCodeInput" placeholder="Enter redeem code or voucher..." required />
-          <button type="submit" class="glass-pill-btn primary-btn">Redeem</button>
-        </form>
+    <div class="three-col-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+      <div class="glass-subpanel" style="padding: 20px; border-radius: 22px;">
+        <span class="pill-tag-dark">FREE FLYER</span>
+        <h3 style="margin: 12px 0 6px;">₹0 / flight</h3>
+        <p class="subtitle" style="font-size: 0.85rem; margin-bottom: 16px;">Browse verified co-flyers & pay ₹299 refundable hold per pair.</p>
+        <button type="button" class="glass-pill-btn ghost-btn" style="width: 100%; justify-content: center;" onclick="document.getElementById('subscriptionOverlay').classList.add('hidden')">Current Plan</button>
       </div>
-
-      <div id="activeVoucherBanner" class="active-voucher-pill hidden">
-        <span id="activeVoucherText">✓ Voucher Applied</span>
-        <button type="button" class="icon-close" onclick="removeVoucherCode()" title="Remove Voucher">✕</button>
-      </div>
-    </div>
-
-    <div class="three-col-grid">
-      <!-- Plan 1: Rs. 5000 Yearly -->
-      <div class="glass-subpanel sub-plan-card">
-        <div>
-          <span class="mini-tag">STANDARD YEARLY</span>
-          <h3 style="margin-top: 12px;">Annual Pro Pass</h3>
-          <p class="price" style="margin: 10px 0;" id="stdYearlyPrice">₹5,000 <span>/ year</span></p>
-          <ul class="sub-list">
-            <li>✓ Unlimited flight matches for 12 months</li>
-            <li>✓ Priority A320 / B737 seat-pair locking</li>
-            <li>✓ Verified Founder & Builder badge</li>
-            <li>✓ Pay via UPI, NetBanking, or Debit Card</li>
-          </ul>
-        </div>
-        <button class="glass-pill-btn primary-btn full-width" id="stdYearlyBtn" onclick="selectSubscription('Annual Pro Pass')">
-          Select ₹5,000 Plan
-        </button>
-      </div>
-
-      <!-- Plan 2: Rs. 4000 Yearly with Partner Bank Credit Cards -->
-      <div class="glass-subpanel sub-plan-card featured-plan">
-        <div>
-          <span class="badge-pill">SAVE ₹1,000 • BANK OFFER</span>
-          <h3 style="margin-top: 12px;">Partner Credit Card Yearly</h3>
-          <p class="price" style="margin: 10px 0;" id="cardYearlyPrice">₹4,000 <span>/ year</span></p>
-          <ul class="sub-list">
-            <li>✓ Instant ₹1,000 off with partner credit cards</li>
-            <li>✓ All Annual Pro Pass benefits included</li>
-            <li>✓ Complimentary airport lounge coffee voucher</li>
-          </ul>
-
-          <label class="sub-input-label">Select Partner Bank Credit Card:
-            <select id="partnerBankSelect">
-              <option value="HDFC Bank Credit Card">HDFC Bank Credit Card</option>
-              <option value="ICICI Bank Credit Card">ICICI Bank Credit Card</option>
-              <option value="Axis Bank Credit Card">Axis Bank Credit Card</option>
-              <option value="SBI Card">SBI Card</option>
-              <option value="Kotak Mahindra Credit Card">Kotak Mahindra Credit Card</option>
-            </select>
-          </label>
-        </div>
-        <button class="glass-pill-btn primary-btn full-width" id="cardYearlyBtn" onclick="selectCardSubscription()">
-          Pay ₹4,000 with Credit Card
-        </button>
-      </div>
-
-      <!-- Plan 3: EMI Option with Other Banks (+1% interest every 3 months) -->
-      <div class="glass-subpanel sub-plan-card">
-        <div>
-          <span class="mini-tag">FLEXIBLE EMI • OTHER BANKS</span>
-          <h3 style="margin-top: 12px;">Other Banks EMI Plan</h3>
-          <p class="price" style="margin: 10px 0;" id="emiMonthlyDisplay">₹1,683 <span>/ mo</span></p>
-          <p class="muted" style="font-size: 0.82rem; margin-bottom: 10px;" id="emiBreakdownText">
-            Base ₹5,000 + 1% interest (₹50) = ₹5,050 total
-          </p>
-
-          <label class="sub-input-label">Other Bank Name:
-            <select id="otherBankSelect">
-              <option value="Bank of Baroda">Bank of Baroda</option>
-              <option value="Punjab National Bank">Punjab National Bank</option>
-              <option value="IndusInd Bank">IndusInd Bank</option>
-              <option value="Yes Bank">Yes Bank</option>
-              <option value="Federal Bank">Federal Bank</option>
-            </select>
-          </label>
-
-          <label class="sub-input-label" style="margin-top: 10px;">EMI Tenure (+1% interest every 3 months):
-            <select id="emiTenureSelect" onchange="calculateEMI()">
-              <option value="3">3 Months (1% Interest)</option>
-              <option value="6">6 Months (2% Interest)</option>
-              <option value="9">9 Months (3% Interest)</option>
-              <option value="12">12 Months (4% Interest)</option>
-            </select>
-          </label>
-        </div>
-        <button class="glass-pill-btn ghost-btn full-width" onclick="selectEMISubscription()">
-          Start Other Bank EMI
-        </button>
+      <div class="glass-subpanel" style="padding: 20px; border-radius: 22px; border: 1px solid rgba(56, 189, 248, 0.45);">
+        <span class="pill-tag-light">FREQUENT FLYER PRO</span>
+        <h3 style="margin: 12px 0 6px;">₹799 / month</h3>
+        <p class="subtitle" style="font-size: 0.85rem; margin-bottom: 16px;">Zero hold fees, priority A320 exit-row alerts & unlimited route unlocks.</p>
+        <button type="button" class="glass-pill-btn primary-btn" style="width: 100%; justify-content: center;" onclick="document.getElementById('subscriptionOverlay').classList.add('hidden'); if(typeof showToast==='function') showToast('NextSeat Pro Pass activated!');">Activate Pro Pass</button>
       </div>
     </div>
   </div>

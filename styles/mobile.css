@@ -1,5 +1,5 @@
 /* =========================================================
-   MOBILE 120HZ GPU-ACCELERATED SCROLL & BOTTOM DOCK NAVBAR
+   MOBILE 120HZ GPU-ACCELERATED SCROLL + LIQUID GLASS BARS
 ========================================================= */
 
 /* 1. Native 120Hz Touch Scrolling */
@@ -75,7 +75,7 @@ body {
   }
 }
 
-/* 5. Phone 120Hz Layout + Fixed Top Brand + Smart Bottom Dock */
+/* 5. Phone 120Hz Layout + Stacked Tagline + True Liquid Glass Navbars */
 @media (max-width: 768px) {
   /* Freeze heavy full-screen blurred orbs on mobile to keep 120Hz scrolling */
   .liquid-bg .orb {
@@ -85,43 +85,38 @@ body {
     will-change: auto !important;
   }
 
-  /* Lightweight frosted blur on top brand pill and bottom dock */
-  .brand-pill-container,
-  .mobile-bottom-dock {
-    backdrop-filter: blur(18px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  }
-
   /* High-speed translucent cards so scrolling never drops frames */
-  :root[data-theme="dark"] .glass-panel,
+  :root[data-theme="dark"] .glass-panel:not(.brand-pill-container),
   :root[data-theme="dark"] .glass-subpanel,
   :root[data-theme="dark"] .filter-bar,
   :root[data-theme="dark"] .flight-bar-desktop,
   :root[data-theme="dark"] .wallet-amount-row {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(24, 24, 27, 0.92) !important;
+    background: rgba(16, 22, 36, 0.88) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
   }
 
-  :root[data-theme="light"] .glass-panel,
+  :root[data-theme="light"] .glass-panel:not(.brand-pill-container),
   :root[data-theme="light"] .glass-subpanel,
   :root[data-theme="light"] .filter-bar,
   :root[data-theme="light"] .flight-bar-desktop,
   :root[data-theme="light"] .wallet-amount-row {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(255, 255, 255, 0.94) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
   }
 
-  /* TOP HEADER: Keep ONLY the NextSeat Brand Pill fixed at top */
+  /* =======================================================
+     TOP BRAND PILL: STACKED TAGLINE + LIQUID GLASS EFFECT
+  ======================================================= */
   .glass-nav-wrapper {
     position: fixed !important;
     top: 12px !important;
     left: 0 !important;
     right: 0 !important;
-    padding: 0 12px !important;
+    padding: 0 14px !important;
     z-index: 150 !important;
     pointer-events: none !important;
   }
@@ -131,11 +126,74 @@ body {
   }
 
   .brand-pill-container {
-    width: 100%;
-    justify-content: center;
-    padding: 9px 16px 9px 10px;
-    gap: 11px;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 18px 10px 12px !important;
+    gap: 13px !important;
+    border-radius: 999px !important;
     pointer-events: auto !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    transform: translateZ(0);
+  }
+
+  /* Liquid Glass Specular Refraction for Top Brand Pill (Dark & Light) */
+  :root[data-theme="dark"] .brand-pill-container {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(148, 197, 255, 0.06) 50%,
+      rgba(15, 23, 42, 0.38) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.42),
+      inset 0 1px 1px rgba(255, 255, 255, 0.32),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+  }
+
+  :root[data-theme="light"] .brand-pill-container {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(240, 248, 255, 0.52) 55%,
+      rgba(224, 242, 254, 0.64) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+      0 10px 28px rgba(15, 23, 42, 0.12),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(2, 132, 199, 0.12) !important;
+  }
+
+  /* Stack "Same flight. Right seat." directly BELOW "NextSeat" */
+  .brand-pill-container .nav-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+  }
+
+  .brand-pill-container .nav-brand-name {
+    display: block !important;
+    font-size: 1.32rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.1 !important;
+  }
+
+  .brand-pill-container .nav-brand-sub {
+    display: block !important;
+    font-size: 0.72rem !important;
+    font-weight: 500 !important;
+    opacity: 0.82 !important;
+    line-height: 1.15 !important;
+    margin-top: 1px !important;
   }
 
   /* Hide desktop right-hand top nav pill on phone (moved to bottom dock) */
@@ -144,27 +202,22 @@ body {
   }
 
   .logo-badge-xl {
-    padding: 7px 14px;
+    padding: 8px 14px !important;
+    flex-shrink: 0 !important;
   }
 
   .logo-badge-xl svg {
-    width: 28px;
-    height: 22px;
+    width: 28px !important;
+    height: 22px !important;
   }
 
-  .brand-pill-container .nav-brand-name {
-    font-size: 1.38rem;
-  }
-
-  .brand-pill-container .nav-brand-sub {
-    font-size: 0.75rem;
-  }
-
-  /* BOTTOM FLOATING PILL NAVBAR (Home, Filter, Theme, More, Continue) */
+  /* =======================================================
+     BOTTOM FLOATING DOCK: LIQUID GLASS EFFECT
+  ======================================================= */
   .mobile-bottom-dock {
     position: fixed;
-    left: 10px;
-    right: 10px;
+    left: 12px;
+    right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     z-index: 180;
     display: flex;
@@ -173,19 +226,38 @@ body {
     gap: 4px;
     padding: 7px 8px;
     border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(26px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     will-change: transform, opacity;
   }
 
   :root[data-theme="dark"] .mobile-bottom-dock {
-    background: rgba(20, 20, 24, 0.86);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(148, 197, 255, 0.06) 50%,
+      rgba(15, 23, 42, 0.42) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.5),
+      inset 0 1px 1px rgba(255, 255, 255, 0.34),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
   }
 
   :root[data-theme="light"] .mobile-bottom-dock {
-    background: rgba(255, 255, 255, 0.88);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(240, 248, 255, 0.54) 55%,
+      rgba(224, 242, 254, 0.66) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow:
+      0 12px 32px rgba(15, 23, 42, 0.14),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(2, 132, 199, 0.12) !important;
   }
 
   /* Auto-hide state when scrolling down the page */
@@ -220,9 +292,16 @@ body {
     transform: scale(0.95);
   }
 
-  .dock-pill-btn.dock-ghost {
-    background: rgba(140, 140, 155, 0.14);
-    border-color: var(--glass-border);
+  :root[data-theme="dark"] .dock-pill-btn.dock-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  :root[data-theme="light"] .dock-pill-btn.dock-ghost {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .dock-pill-btn.dock-primary {
@@ -230,9 +309,12 @@ body {
     color: var(--accent-contrast);
     font-weight: 800;
     padding: 0 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
   }
 
-  /* "MORE" POPUP PILL DRAWER ABOVE BOTTOM DOCK */
+  /* =======================================================
+     "MORE" LIQUID GLASS POPUP SHEET ABOVE BOTTOM DOCK
+  ======================================================= */
   .mobile-more-sheet {
     position: fixed;
     left: 14px;
@@ -244,17 +326,33 @@ body {
     gap: 12px;
     padding: 18px;
     border-radius: 26px;
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(26px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
     animation: dockSheetPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :root[data-theme="dark"] .mobile-more-sheet {
-    background: rgba(24, 24, 28, 0.96);
+    background: linear-gradient(
+      145deg,
+      rgba(30, 41, 59, 0.72) 0%,
+      rgba(15, 23, 42, 0.82) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
   }
 
   :root[data-theme="light"] .mobile-more-sheet {
-    background: rgba(255, 255, 255, 0.97);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(240, 248, 255, 0.78) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow:
+      0 16px 40px rgba(15, 23, 42, 0.16),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
   }
 
   .mobile-more-sheet.hidden {
@@ -280,8 +378,8 @@ body {
     gap: 6px;
     padding: 11px 12px;
     border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: rgba(140, 140, 155, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
     color: var(--text-primary);
     font-family: inherit;
     font-size: 0.82rem;
@@ -289,6 +387,11 @@ body {
     text-decoration: none;
     cursor: pointer;
     touch-action: manipulation;
+  }
+
+  :root[data-theme="light"] .more-option-pill {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.65);
   }
 
   @keyframes dockSheetPop {
@@ -304,7 +407,7 @@ body {
 
   /* Main Container: Starts cleanly below the single fixed top brand pill */
   .desktop-container {
-    padding: 96px 14px 115px !important;
+    padding: 100px 14px 115px !important;
     overflow: visible !important;
   }
 
@@ -468,7 +571,7 @@ body {
   .profile-drawer {
     left: 12px;
     right: 12px;
-    top: 84px;
+    top: 86px;
     width: auto;
     max-height: 78dvh;
     overflow-y: auto;
@@ -516,17 +619,9 @@ body {
   }
 }
 
-
-
-
-
-
-/* =========================================================
-   ENSURE CURSOR GLOW STAYS ACTIVE ON LAPTOPS (> 768PX)
-========================================================= */
+/* Ensure Cursor Glow Stays Active on Laptops (> 768px) */
 @media (min-width: 769px) {
   #cursorGlowLayer.cursor-glow-layer {
     display: block !important;
   }
 }
-

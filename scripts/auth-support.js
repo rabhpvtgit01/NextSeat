@@ -788,3 +788,57 @@ document.addEventListener("click", (e) => {
     openSubscriptionOverlay(e);
   }
 }, true);
+
+
+
+
+
+
+/* =========================================================
+   "BOOK YOUR SEAT NOW" BANNER -> LOG IN / SIGN UP OVERLAY
+========================================================= */
+function openAuthFromBookBanner(e) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+  const authEl = getSlotOverlay("slot-auth-profile", [
+    "#authOverlay",
+    "#authModal",
+    "#loginOverlay"
+  ]);
+
+  if (authEl) {
+    animateOverlayLikeSubscription(authEl, e);
+    return;
+  }
+
+  // Fallback to universal Continue/Auth handler
+  if (typeof openAuthOrProfile === "function") {
+    openAuthOrProfile(e);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BOARDING FLOW CAROUSEL LEFT / RIGHT SLIDE HANDLER
+========================================================= */
+function slideBoardingTrack(direction) {
+  const track = document.getElementById("boardingSliderTrack");
+  if (!track) return;
+
+  const firstCard = track.querySelector(".boarding-step-card");
+  const cardWidth = firstCard ? firstCard.offsetWidth + 18 : 320;
+
+  track.scrollBy({
+    left: direction * cardWidth,
+    behavior: "smooth"
+  });
+}

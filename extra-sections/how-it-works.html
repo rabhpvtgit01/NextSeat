@@ -1,49 +1,128 @@
 <section id="how-it-works" class="section">
-  <div class="section-header">
+  <div class="section-header" style="align-items: flex-end;">
     <div>
       <span class="badge-pill">🛫 Seamless 4-Step Boarding Flow</span>
       <h2 style="margin-top: 10px;">How NextSeat Pairs You Before Takeoff</h2>
     </div>
-    <p class="muted" style="max-width: 440px;">
-      Zero cold DMs, zero seat-stealing—just verified professionals opting into better conversations at 35,000 feet.
-    </p>
+
+    <div class="boarding-header-right">
+      <p class="subtitle" style="max-width: 440px;">
+        Zero cold DMs, zero seat-stealing—just verified professionals opting into better conversations at 35,000 feet.
+      </p>
+
+      <!-- Aesthetic Liquid Glass Left / Right Slider Arrows -->
+      <div class="boarding-slider-controls" aria-label="Slide Boarding Cards">
+        <button
+          type="button"
+          id="boardingPrevBtn"
+          class="glass-pill-btn ghost-btn slider-arrow-pill"
+          onclick="slideBoardingTrack(-1)"
+          aria-label="Slide Left"
+          title="Slide Left"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          id="boardingNextBtn"
+          class="glass-pill-btn ghost-btn slider-arrow-pill"
+          onclick="slideBoardingTrack(1)"
+          aria-label="Slide Right"
+          title="Slide Right"
+        >
+          →
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="steps-four-grid">
-    <div class="glass-panel step-glass-card">
-      <div class="step-top-bar">
-        <span class="step-num-pill">STEP 01</span>
-        <span class="mini-tag">60 Sec Setup</span>
-      </div>
-      <h3>Verify PNR & LinkedIn</h3>
-      <p>Enter your flight number and date. NextSeat confirms you are booked on that exact aircraft and displays your verified role badge.</p>
-    </div>
+  <!-- Horizontal Smooth-Sliding 5-Card Track (4 Visible on Desktop, Slide to 5th) -->
+  <div class="boarding-carousel-viewport">
+    <div id="boardingSliderTrack" class="boarding-carousel-track">
+      <!-- 1st Position: Interactive "Book your seat now" Banner Card -->
+      <div
+        class="glass-panel boarding-step-card book-first-card"
+        role="button"
+        tabindex="0"
+        onclick="openAuthFromBookBanner(event)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAuthFromBookBanner(event);}"
+        aria-label="Book your seat now - Open Sign In or Sign Up"
+      >
+        <div>
+          <div class="boarding-pill-row">
+            <span class="boarding-pill-white">BOOK NOW</span>
+            <span class="boarding-pill-dark">Instant Pass</span>
+          </div>
+          <h3>Book your seat now</h3>
+          <p>
+            Sign in or create your verified flyer pass to unlock live cabin seat matching on your upcoming flight.
+          </p>
+        </div>
 
-    <div class="glass-panel step-glass-card">
-      <div class="step-top-bar">
-        <span class="step-num-pill">STEP 02</span>
-        <span class="mini-tag">Opt-In Pool</span>
+        <button
+          type="button"
+          class="glass-pill-btn primary-btn book-card-cta"
+          onclick="event.stopPropagation(); openAuthFromBookBanner(event);"
+        >
+          Book →
+        </button>
       </div>
-      <h3>Browse Co-Flyers</h3>
-      <p>Filter fellow passengers by startup industry, conversation vibe, or same-gender preference. Sleeping flyers never appear in the pool.</p>
-    </div>
 
-    <div class="glass-panel step-glass-card">
-      <div class="step-top-bar">
-        <span class="step-num-pill">STEP 03</span>
-        <span class="mini-tag">Zero Spam</span>
+      <!-- 2nd Position: STEP 01 -->
+      <div class="glass-panel boarding-step-card">
+        <div>
+          <div class="boarding-pill-row">
+            <span class="boarding-pill-white">STEP 01</span>
+            <span class="boarding-pill-dark">60 Sec Setup</span>
+          </div>
+          <h3>Verify PNR & LinkedIn</h3>
+          <p>
+            Enter your flight number and date. NextSeat confirms you are booked on that exact aircraft and displays your verified role badge.
+          </p>
+        </div>
       </div>
-      <h3>Mutual Double Opt-In</h3>
-      <p>Send a seat-pair request. Identities and ephemeral gate-meetup chat unlock only when both flyers mutually accept.</p>
-    </div>
 
-    <div class="glass-panel step-glass-card">
-      <div class="step-top-bar">
-        <span class="step-num-pill">STEP 04</span>
-        <span class="mini-tag">A320 Sync</span>
+      <!-- 3rd Position: STEP 02 -->
+      <div class="glass-panel boarding-step-card">
+        <div>
+          <div class="boarding-pill-row">
+            <span class="boarding-pill-white">STEP 02</span>
+            <span class="boarding-pill-dark">Opt-In Pool</span>
+          </div>
+          <h3>Browse Co-Flyers</h3>
+          <p>
+            Filter fellow passengers by startup industry, conversation vibe, or same-gender preference. Sleeping flyers never appear in the pool.
+          </p>
+        </div>
       </div>
-      <h3>Lock Adjacent Seats</h3>
-      <p>Pick side-by-side seats together on our interactive cabin map before airline web check-in closes—or get an instant ₹299 refund.</p>
+
+      <!-- 4th Position: STEP 03 -->
+      <div class="glass-panel boarding-step-card">
+        <div>
+          <div class="boarding-pill-row">
+            <span class="boarding-pill-white">STEP 03</span>
+            <span class="boarding-pill-dark">Zero Spam</span>
+          </div>
+          <h3>Mutual Double Opt-In</h3>
+          <p>
+            Send a seat-pair request. Identities and ephemeral gate-meetup chat unlock only when both flyers mutually accept.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5th Position: STEP 04 -->
+      <div class="glass-panel boarding-step-card">
+        <div>
+          <div class="boarding-pill-row">
+            <span class="boarding-pill-white">STEP 04</span>
+            <span class="boarding-pill-dark">A320 Sync</span>
+          </div>
+          <h3>Lock Adjacent Seats</h3>
+          <p>
+            Pick side-by-side seats together on our interactive cabin map before airline web check-in closes—or get an instant ₹299 refund.
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -313,3 +313,235 @@
 .dev-role-pill:hover {
   transform: translateY(-2px);
 }
+
+
+
+/* =========================================================
+   5-CARD BOARDING FLOW + "BOOK YOUR SEAT NOW" BANNER CARD
+========================================================= */
+.steps-four-grid.steps-five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (max-width: 1240px) {
+  .steps-four-grid.steps-five-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .steps-four-grid.steps-five-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-seat-banner-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  touch-action: manipulation;
+}
+
+.book-seat-banner-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 14px 32px rgba(14, 165, 233, 0.18) !important;
+}
+
+.book-seat-banner-card:active {
+  transform: scale(0.98);
+}
+
+.book-now-pill-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 18px !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BOARDING FLOW CAROUSEL + ORIGINAL PILL CARD AESTHETIC
+========================================================= */
+.boarding-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.boarding-slider-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-arrow-pill {
+  width: 42px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+}
+
+.slider-arrow-pill:hover {
+  transform: scale(1.06);
+}
+
+.slider-arrow-pill:active {
+  transform: scale(0.94);
+}
+
+.boarding-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.boarding-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  /* Exactly 4 cards visible on desktop; 5th slides in smoothly with arrow buttons */
+  grid-auto-columns: calc((100% - 54px) / 4);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 2px 8px;
+}
+
+.boarding-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .boarding-carousel-track {
+    grid-auto-columns: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .boarding-header-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .boarding-carousel-track {
+    grid-auto-columns: 86%;
+    gap: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Exact Original Boarding Card Design (Matches Screenshot 2026-12-14 004837) */
+.boarding-step-card {
+  scroll-snap-align: start;
+  padding: 26px 24px !important;
+  border-radius: 26px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 270px;
+}
+
+.boarding-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.boarding-pill-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent, #ffffff);
+  color: var(--accent-contrast, #09090b);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.boarding-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
+  background: rgba(140, 140, 155, 0.12);
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.boarding-step-card h3 {
+  font-size: 1.16rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: var(--text-primary);
+}
+
+.boarding-step-card p {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Interactive First Card ("Book your seat now") */
+.book-first-card {
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  touch-action: manipulation;
+}
+
+.book-first-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+:root[data-theme="light"] .book-first-card:hover {
+  border-color: rgba(15, 23, 42, 0.28) !important;
+}
+
+.book-card-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 18px !important;
+  font-size: 0.86rem !important;
+  font-weight: 800 !important;
+}

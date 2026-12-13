@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles/main.css" />
   <link rel="stylesheet" href="extra-sections/extra-sections.css" />
   <link rel="stylesheet" href="effects/cursor-glow.css" />
+  <link rel="stylesheet" href="effects/aviation-sky.css" />
   <link rel="stylesheet" href="styles/mobile.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,6 +98,7 @@
       if (typeof initAuthAndSupport === "function") initAuthAndSupport();
       if (typeof initAirplaneScroll === "function") initAirplaneScroll();
       if (typeof initCursorGlow === "function") initCursorGlow();
+      if (typeof initAviationSky === "function") initAviationSky();
     }
 
     function quickLoadRoute(flightCode, routeLabel) {
@@ -118,5 +120,6 @@
   <script src="scripts/auth-support.js"></script>
   <script src="scripts/airplane-scroll.js"></script>
   <script src="effects/cursor-glow.js"></script>
+  <script src="effects/aviation-sky.js"></script>
 </body>
 </html>

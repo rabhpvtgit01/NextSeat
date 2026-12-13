@@ -536,3 +536,255 @@ function openAuthOrProfile(e) {
     authOverlay.style.display = "flex";
   }
 }
+
+
+
+
+
+
+/* =========================================================
+   UNIVERSAL NAVBAR & LIQUID-WAVE MODAL CONTROLLER
+   Fixes Home, Wallet, Services, Subscription & Continue Animation
+========================================================= */
+function animateOverlayLikeSubscription(overlayEl, e) {
+  if (!overlayEl) return;
+
+  // Hide any other open overlays first
+  document.querySelectorAll(".support-liquid-overlay").forEach((el) => {
+    if (el !== overlayEl) {
+      el.classList.add("hidden");
+      el.style.display = "none";
+    }
+  });
+
+  // Get exact click coordinates from the clicked button
+  let x = window.innerWidth / 2;
+  let y = 44;
+  if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
+    x = e.clientX;
+    y = e.clientY;
+  } else if (e && e.target) {
+    const btn = e.target.closest("button, a") || e.target;
+    const rect = btn.getBoundingClientRect();
+    x = rect.left + rect.width / 2;
+    y = rect.top + rect.height / 2;
+  }
+
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // Reveal backdrop overlay
+  overlayEl.classList.remove("hidden");
+  overlayEl.style.display = "flex";
+  overlayEl.style.pointerEvents = "auto";
+
+  // 1. Radial liquid clip-path expansion on the overlay backdrop
+  if (typeof overlayEl.animate === "function") {
+    overlayEl.animate(
+      [
+        { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.25 },
+        { clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`, opacity: 1 }
+      ],
+      {
+        duration: 440,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }
+    );
+  }
+
+  // 2. Spring pop-in animation on the inner glass card (matches Subscription card feel)
+  const innerCard = overlayEl.firstElementChild;
+  if (innerCard && typeof innerCard.animate === "function") {
+    innerCard.animate(
+      [
+        { transform: "translateY(18px) scale(0.92)", opacity: 0 },
+        { transform: "translateY(0px) scale(1)", opacity: 1 }
+      ],
+      {
+        duration: 400,
+        delay: 60,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }
+    );
+  }
+}
+
+function getSlotOverlay(slotId, fallbackSelectors) {
+  const slot = document.getElementById(slotId);
+  if (slot) {
+    const overlay =
+      slot.querySelector(".support-liquid-overlay") ||
+      slot.querySelector("[id*='Overlay']") ||
+      slot.querySelector("[id*='Modal']") ||
+      slot.firstElementChild;
+    if (overlay) return overlay;
+  }
+  for (const sel of fallbackSelectors) {
+    const found = document.querySelector(sel);
+    if (found) return found;
+  }
+  return null;
+}
+
+function openWalletOverlay(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const walletEl = getSlotOverlay("slot-wallet", [
+    "#walletOverlay",
+    "#walletModal",
+    ".wallet-liquid-overlay"
+  ]);
+  animateOverlayLikeSubscription(walletEl, e);
+}
+
+function openServicesOverlay(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const servicesEl = getSlotOverlay("slot-services", [
+    "#servicesOverlay",
+    "#servicesModal",
+    ".services-liquid-overlay"
+  ]);
+  animateOverlayLikeSubscription(servicesEl, e);
+}
+
+function openAuthOrProfile(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  const profileDrawer = document.getElementById("profileDrawer");
+  if (profileDrawer && localStorage.getItem("nextseat_user")) {
+    const isHidden = profileDrawer.classList.toggle("hidden");
+    if (!isHidden && typeof profileDrawer.animate === "function") {
+      profileDrawer.animate(
+        [
+          { transform: "translateY(-10px) scale(0.95)", opacity: 0 },
+          { transform: "translateY(0) scale(1)", opacity: 1 }
+        ],
+        { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      );
+    }
+    return;
+  }
+
+  const authEl = getSlotOverlay("slot-auth-profile", [
+    "#authOverlay",
+    "#authModal",
+    "#loginOverlay"
+  ]);
+  animateOverlayLikeSubscription(authEl, e);
+}
+
+// Capture-phase delegation for Home, Wallet, Services, and Continue so nothing can block them
+document.addEventListener("click", (e) => {
+  // 1. Home button or NextSeat Brand Pill -> Smooth scroll back to top
+  const homeLink = e.target.closest('a[href="#home"], .brand-pill-container');
+  if (homeLink) {
+    e.preventDefault();
+    closeMobileMoreMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // 2. Wallet button
+  const walletBtn = e.target.closest('button[onclick*="openWalletOverlay"], .more-option-pill[onclick*="openWalletOverlay"]');
+  if (walletBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openWalletOverlay(e);
+    return;
+  }
+
+  // 3. Services button
+  const servicesBtn = e.target.closest('button[onclick*="openServicesOverlay"], .more-option-pill[onclick*="openServicesOverlay"]');
+  if (servicesBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openServicesOverlay(e);
+    return;
+  }
+
+  // 4. Continue / Auth button -> Always trigger Subscription-style liquid animation
+  const authBtn = e.target.closest("#authNavBtn, #mobileAuthBtn");
+  if (authBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openAuthOrProfile(e);
+    return;
+  }
+}, true);
+
+
+
+
+
+
+/* =========================================================
+   SUBSCRIPTION BUTTON + UNIVERSAL OVERLAY RESOLVER FIX
+========================================================= */
+function findSubscriptionModal() {
+  // 1. Check common explicit IDs first
+  const explicitIds = [
+    "subscriptionOverlay",
+    "subOverlay",
+    "subscriptionModal",
+    "subModal",
+    "proSubscriptionOverlay",
+    "membershipOverlay"
+  ];
+  for (const id of explicitIds) {
+    const el = document.getElementById(id);
+    if (el) return el;
+  }
+
+  // 2. Search any overlay element whose ID or class mentions subscription/sub/plan
+  const byAttr = document.querySelector(
+    '.support-liquid-overlay[id*="sub" i], [id*="subscription" i], [class*="subscription-overlay" i]'
+  );
+  if (byAttr) return byAttr;
+
+  // 3. Scan all overlays for Subscription/Pro/Membership heading text
+  const allOverlays = document.querySelectorAll(".support-liquid-overlay");
+  for (const ov of allOverlays) {
+    const text = (ov.textContent || "").toLowerCase();
+    if (
+      text.includes("subscription") ||
+      text.includes("nextseat pro") ||
+      text.includes("membership") ||
+      text.includes("upgrade")
+    ) {
+      return ov;
+    }
+  }
+
+  return null;
+}
+
+function openSubscriptionOverlay(e) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+  const subOverlay = findSubscriptionModal();
+  if (subOverlay) {
+    animateOverlayLikeSubscription(subOverlay, e);
+    return;
+  }
+
+  // Fallback: if Subscription section lives in #offers on the page, smooth-scroll to it
+  const offersSection = document.getElementById("offers");
+  if (offersSection) {
+    offersSection.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+// Capture-phase listener so both Desktop (#subscriptionNavBtn) & Mobile (#mobileSubMoreBtn) always work
+document.addEventListener("click", (e) => {
+  const subBtn = e.target.closest(
+    '#subscriptionNavBtn, #mobileSubMoreBtn, button[onclick*="openSubscriptionOverlay"]'
+  );
+  if (subBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openSubscriptionOverlay(e);
+  }
+}, true);
